@@ -5,9 +5,12 @@ Reproduction and extension of
 > Saad, O. M., Ravasi, M., & Alkhalifah, T. (2024). **Noise attenuation in distributed acoustic sensing data using a guided unsupervised deep learning network.** *Geophysics*, 89(6). (arXiv: [2405.07660](https://arxiv.org/abs/2405.07660), preprint title "Signal Enhancement in DAS Data Using a Guided Unsupervised Deep Learning Network")
 
 built on the authors' official code, [DeepWave-KAUST/DLDAS_Denoising-pub](https://github.com/DeepWave-KAUST/DLDAS_Denoising-pub) (commit `0d59ae4`, MIT).
-The upstream repository only covers one FORGE event (EQ68). This repo runs **every field example in the paper** (5 FORGE events + 2 SAFOD events), its **benchmarks** (SOMF, FCDenseNet, MRR), the **training-ratio**, **block-output**, **weight** and **timing** studies, and adds **quantitative signal-leakage metrics**, which the paper does not report.
+The upstream repository only covers one FORGE event (EQ68). This repo has two parts:
 
-**Run it:** open [`notebooks/Reproduce_All_Colab.ipynb`](notebooks/Reproduce_All_Colab.ipynb) in Google Colab with a T4 GPU and run all cells, or locally:
+1. **Reproduction** (`notebooks/`, `results/`): runs **every field example in the paper** (5 FORGE events + 2 SAFOD events), its **benchmarks** (SOMF, FCDenseNet, MRR), the **training-ratio**, **block-output**, **weight** and **timing** studies, and adds **quantitative signal-leakage metrics**, which the paper does not report.
+2. **Extension to six new datasets** (`seismic_extensions/`): the unchanged network applied to one synthetic model and five field datasets the authors did not use: urban DAS (FORESEE, PubDAS), 2-D land, 2-D marine, 3-D land and 3-D marine seismic data. See [Seismic extensions](#seismic-extensions-six-new-datasets).
+
+**Run the reproduction:** open [`notebooks/Reproduce_All_Colab.ipynb`](notebooks/Reproduce_All_Colab.ipynb) in Google Colab with a T4 GPU and run all cells, or locally:
 
 ```bash
 cd notebooks
@@ -16,6 +19,8 @@ python run_experiments.py --exp all          # or: --exp ex1 ex2 ratio limitA li
 ```
 
 On TensorFlow ≥ 2.16 set `TF_USE_LEGACY_KERAS=1` first (see Edit E1). Data are downloaded automatically.
+
+**Run the extensions:** open any notebook in [`seismic_extensions/notebooks/`](seismic_extensions/notebooks) in Google Colab or Kaggle with a GPU and run all cells (details [below](#how-to-run)).
 
 ## Repository layout
 
@@ -30,6 +35,8 @@ On TensorFlow ≥ 2.16 set `TF_USE_LEGACY_KERAS=1` first (see Edit E1). Data are
 | `notebooks/run_experiments.py` | One entry point per experiment |
 | `notebooks/tests/test_fastops.py` | Equivalence tests |
 | `results/<exp>/` | Figures (`.png`) and `metrics.json` from the Colab T4 run |
+| `seismic_extensions/notebooks/` | Six training notebooks, one per new dataset (Colab and Kaggle) |
+| `seismic_extensions/results/<dataset>/` | Figures, metrics, training logs and denoised sections for each new dataset |
 
 ## Data
 
@@ -59,7 +66,7 @@ The paper cites Lellouch et al. (2021) for both datasets and gives no download l
 
 ## Settings of the proposed method
 
-The settings are exactly those of the upstream notebook: band-pass (FORGE 1e-3–250 Hz), 5-point median filter along time, 19 Mexican-hat CWT scales `arange(1, 10.5, 0.5)` with the finest (19th) as the guide, 48 × 48 patches with an 8-sample shift, D1 = 1024 (encoder 1024/512/256, decoder 512/1024/1024), LogCosh loss, Adam, batch 128, 100 epochs, early stopping (patience 5) and the upstream learning-rate schedule, followed by the f-k dip filter (w = 0.02).
+The settings are exactly those of the upstream notebook: band-pass (FORGE 1e-3–250 Hz), 5-point median filter along time, 19 Mexican-hat CWT scales `arange(1, 10.5, 0.5)` with the 19th (the largest, a = 10) as the guide, 48 × 48 patches with an 8-sample shift, D1 = 1024 (encoder 1024/512/256, decoder 512/1024/1024), LogCosh loss, Adam, batch 128, 100 epochs, early stopping (patience 5) and the upstream learning-rate schedule, followed by the f-k dip filter (w = 0.02).
 
 The paper does not give the SAFOD band-pass. **0–20 Hz** is used, the same band as the MRR benchmark, so both methods start from the same band.
 
@@ -83,9 +90,11 @@ The paper's evaluation is only visual. For every method and event, `metrics.json
 * the global correlation between the denoised data and the removed noise;
 * the fraction of energy removed.
 
+These measures must be read together. A network that outputs zeros removes all the energy (energy removed = 1) and has almost no similarity with what it removed, so a very low leakage next to energy removed ≈ 1 indicates a failed run, not a perfect one.
+
 ## Results (Google Colab, Tesla T4, TF 2.21 + tf_keras, NumPy 2.4)
 
-Status: **FORGE and SAFOD experiments executed.** SAFOD Ex. 3 and Ex. 4 completed on a Colab T4 using batch-fed training and amplitude gain. Limitation B was rerun using the currently inferred EQ45 mapping; its event identity remains unverified.
+Status: **FORGE and SAFOD experiments executed.** SAFOD Ex. 3 and Ex. 4 ran on a Colab T4 with batch-fed training and amplitude gain, but both runs collapsed (see below). Limitation B was rerun using the currently inferred EQ45 mapping; its event identity remains unverified.
 
 Figures are in [`results/`](results). Tables are generated by `notebooks/make_results_table.py`.
 
@@ -100,7 +109,8 @@ Figures are in [`results/`](results). Tables are generated by `notebooks/make_re
 | Fig 17 (weights) | [`results/ex1/fig17_weights.png`](results/ex1/fig17_weights.png) | Reproduced (random neurons). |
 | Fig 18 (limitation A, EQ3) | [`results/limitA/fig18_limitA_eq3.png`](results/limitA/fig18_limitA_eq3.png) | Both methods leak part of the strong first arrival (M 0.91), which is the limitation the paper describes. Unlike the FCDenseNet re-implementation, the proposed method also removes the strong vertical noise band at channel ~780. |
 | Fig 19 (limitation B) | [`results/limitB/fig19_limitB_eq45.png`](results/limitB/fig19_limitB_eq45.png) | **Not reproduced.** The inferred index `eq-45` holds a weak event, not the M 1.07 event of the paper, so the `eq-45` ↔ `UTC190428180038` guess is very likely wrong. |
-| Figs 9–11 (Ex. 3, SAFOD EQ3) | [`results/ex3/fig_ex3_safod_eq3.png`](results/ex3/fig_ex3_safod_eq3.png) | Experiment executed; proposed method compared with published MRR metrics. See metric caveat below. |\n| Figs 12–14 (Ex. 4, SAFOD EQ18) | [`results/ex4/fig_ex4_safod_eq18.png`](results/ex4/fig_ex4_safod_eq18.png) | Experiment executed; proposed method compared with published MRR metrics. See metric caveat below. |
+| Figs 9–11 (Ex. 3, SAFOD EQ3) | [`results/ex3/fig_ex3_safod_eq3.png`](results/ex3/fig_ex3_safod_eq3.png) | **Not reproduced.** Training stopped after 15 epochs on a flat loss and the network output is close to zero (see caveat below). The published MRR output retains signal. |
+| Figs 12–14 (Ex. 4, SAFOD EQ18) | [`results/ex4/fig_ex4_safod_eq18.png`](results/ex4/fig_ex4_safod_eq18.png) | **Not reproduced.** Same behaviour as Ex. 3: early stop after 13 epochs, near-zero output. |
 
 ### Signal leakage (extension; lower = less signal in the removed noise)
 
@@ -110,7 +120,11 @@ Figures are in [`results/`](results). Tables are generated by `notebooks/make_re
 | ex1 (EQ68) | SOMF | 0.0473 | **0.194** | 0.0324 | 0.856 |
 | ex1 (EQ68) | FCDenseNet (re-impl.) | 0.0593 | 0.216 | 0.0486 | 0.782 |
 | ex2 (EQ44) | **Proposed** | **0.0254** | **0.108** | **0.0158** | 0.944 |
-| ex2 (EQ44) | SOMF | 0.0301 | 0.155 | 0.0273 | 0.944 |\n| ex3 (SAFOD EQ3) | **Proposed** | **0.0066** | **0.028** | **0.0000** | 1.000 |\n| ex3 (SAFOD EQ3) | MRR | 0.0117 | 0.050 | 0.0001 | 1.000 |\n| ex4 (SAFOD EQ18) | **Proposed** | **0.0096** | 0.051 | **-0.0000** | 1.000 |\n| ex4 (SAFOD EQ18) | MRR | 0.0101 | **0.044** | 0.0001 | 1.000 |
+| ex2 (EQ44) | SOMF | 0.0301 | 0.155 | 0.0273 | 0.944 |
+| ex3 (SAFOD EQ3) | Proposed† | 0.0066 | 0.028 | 0.0000 | 1.000 |
+| ex3 (SAFOD EQ3) | MRR | 0.0117 | 0.050 | 0.0001 | 1.000 |
+| ex4 (SAFOD EQ18) | Proposed† | 0.0096 | 0.051 | -0.0000 | 1.000 |
+| ex4 (SAFOD EQ18) | MRR | 0.0101 | 0.044 | 0.0001 | 1.000 |
 | limitA (EQ3) | Proposed | 0.1516 | 0.491 | 0.0728 | 0.570 |
 | limitA (EQ3) | FCDenseNet (re-impl.) | **0.0884** | **0.338** | **0.0566** | 0.472 |
 | limitB (EQ45*) | Proposed | 0.0236 | 0.146 | 0.0124 | 0.949 |
@@ -121,6 +135,8 @@ Figures are in [`results/`](results). Tables are generated by `notebooks/make_re
 | ratio | Proposed, 70 % patches | 0.0527 | 0.232 | 0.0314 | 0.872 |
 | ratio | Proposed, 90 % patches | 0.0488 | 0.206 | 0.0278 | 0.869 |
 | ratio | Proposed, 100 % (= ex1) | 0.0471 | 0.196 | 0.0264 | 0.867 |
+
+† Collapsed run (flat loss, near-zero output). Its low leakage values are a consequence of the empty output, not of good denoising, so they are not marked as best.
 
 On the paper's two main FORGE examples, the proposed method has the lowest or equal-lowest leakage, which agrees with the paper's visual claims. On the strong event of limitation A it leaks more than the FCDenseNet re-implementation. This is consistent with the paper's own discussion of limitations, but the paper does not compare the two methods numerically.
 
@@ -133,10 +149,14 @@ On the paper's two main FORGE examples, the proposed method has the lowest or eq
 | EQ68, 50 % | 14,088 | 100 | 3.876 | **245 s** | 242 s |
 | EQ68, 30 % | 8,452 | 100 | 4.550 | 162 s | – |
 | EQ68, 10 % | 2,818 | 48 (early stop) | 5.665 | 88 s | – |
-| EQ44, all patches | – | 100 | 3.238 | 449 s | – |\n| SAFOD EQ3 | 177,650 | 15 (early stop) | 0.4320 | 536 s | – |\n| SAFOD EQ18 | 177,650 | 13 (early stop) | 0.3243 | 454 s | – |
+| EQ44, all patches | – | 100 | 3.238 | 449 s | – |
+| SAFOD EQ3 | 177,650 | 15 (early stop) | 0.4320 | 536 s | – |
+| SAFOD EQ18 | 177,650 | 13 (early stop) | 0.3243 | 454 s | – |
 | FCDenseNet re-impl., EQ68 | 28,175 | 25 (early stop) | 27.4 (MSE) | 82 s | 1300 s (original) |
 
-The SAFOD leakage metrics report energy removed approximately equal to 1.0 and near-zero global correlation for both experiments. These values should be interpreted cautiously and alongside visual inspection of the denoised figures; they are not, by themselves, proof of successful signal preservation.\n\nThe timings of the proposed method match the paper within 2–4 %. The FCDenseNet timing is not comparable because the original architecture is unknown.
+**SAFOD caveat.** Both SAFOD runs stopped early on a loss that changed only in the fifth decimal place (0.43205 → 0.43202 for EQ3), and the denoised sections are close to zero. Energy removed ≈ 1.0 and near-zero correlation follow from this. The records are dominated by strong vertical stripes; the same "zero-output plateau" appears in some of the seismic extension runs (see below).
+
+The timings of the proposed method match the paper within 2–4 %. The FCDenseNet timing is not comparable because the original architecture is unknown.
 
 ## Not reproducible from public material
 
@@ -144,8 +164,104 @@ The SAFOD leakage metrics report energy removed approximately equal to 1.0 and n
 * Fig. 15 (`UTC190426080738`) and the zoom rectangles of Figs 4, 7, 10, 13: not identifiable. EQ68 and automatically chosen windows are used instead.
 * Exact timings: the paper used an RTX 2080 Ti, and this run used a Colab T4. Batch size is not stated in the paper, so the upstream value of 128 is used.
 
+---
+
+## Seismic extensions: six new datasets
+
+`seismic_extensions/` applies the method, **with the architecture, loss, optimiser, learning-rate schedule and early stopping unchanged**, to six open datasets that the original authors did not use. Only data handling and preprocessing parameters are adapted per dataset.
+
+| # | Dataset | Type | Source data | Sections used |
+|---|---|---|---|---|
+| 1 | Marmousi2 | Synthetic (clean reference known) | `SYNTHETIC_time.segy` (elastic Marmousi2, processed data): 2721 traces, 6.25 m, 4 ms, 4 s, IBM float | Traces 880–1839 (1001 × 960); three noise cases added |
+| 2 | FORESEE (PubDAS) | Field DAS, urban telecom fibre | 2137 channels, 125 Hz, ten 600-s HDF5 files, 5–14 April 2019 | One active + one quiet window per day (2000 × 960, channels 100–1059) |
+| 3 | Poland vibroseis line | 2-D land, shot gathers | 251 records, 282 data + 2 aux channels, 25 m, 8–95 Hz sweep, 2 ms, 3 s | Shots 293, 356, 419 (1501 × 284) |
+| 4 | USGS a75_604 | 2-D marine, Uniboom 1975 (scanned paper record) | 3360 traces, 80 µs, 0.25 s | Traces 600–1559 and 1200–2159 (125 × 960 after ×25 decimation) |
+| 5 | Utah FORGE seismic volume | 3-D land, 5-D interpolated time stack | 170 inlines × 213 crosslines, 25 m bins, 1 ms, 4 s, IBM float | Inlines 43, 85; crosslines 107, 160 (decimated to 2 ms) |
+| 6 | Netherlands F3 | 3-D marine, post-stack | Inlines 100–700, crosslines 300–1200, 5 ms, 1.27 s | Inlines 250, 400; crossline 750 |
+
+### Layout
+
+| Path | Content |
+|---|---|
+| `seismic_extensions/notebooks/` | Six notebooks, one per dataset: Marmousi2 (synthetic), FORESEE/PubDAS (DAS), Poland (2-D land), USGS (2-D marine), Utah FORGE (3-D land), F3 (3-D marine) |
+| `seismic_extensions/results/<dataset>/` | One folder per dataset: figures (`.png`), `metrics.json`, `summary.txt`, SEG-Y header inspection, training logs (`epochs.csv`, `train_state.json`), selected input sections and denoised outputs (`.npz` / `.sgy`) |
+
+Each SEG-Y notebook is self-contained. It clones this repository, writes the shared module `dldas_seismic.py` (in its `%%writefile` cell) and imports the unchanged model and preprocessing code from `notebooks/Utils` and `notebooks/repro`. The module adds:
+
+* a dependency-free SEG-Y reader (IBM/IEEE/integer formats, big/little endian), checked against `segyio` (maximum difference 0);
+* data acquisition on Colab (Google Drive) and Kaggle (`/kaggle/input`), extracting only the required members of (nested) archives;
+* geometry detection (shot gathers, 2-D lines, 3-D cubes with inline/crossline byte detection) and selection of representative 2-D sections;
+* dataset-specific preprocessing: anti-aliased decimation, time window, band chosen from the spectrum (−20 dB edges, widened 20 %, f_hi ≤ 40 % of the sampling rate), dead-trace zeroing, and an invertible AGC for land shot gathers;
+* training with a **checkpoint after every epoch** plus a full resume state (weights, Adam moments, early-stopping counter), so interrupted Colab/Kaggle sessions continue at the last finished epoch;
+* evaluation: SNR against the clean section for Marmousi2, and the leakage metrics above for field data. Every run stores both the network output (`DLDAS`) and the paper's final output after the f-k dip filter (`DLDAS+f-k`).
+
+Two training modes are used. **Mode A** trains one model per section, as in the paper. **Mode B** applies a model without retraining: for FORESEE, a single model pooled over the eight training days (5–12 April) is applied to the two unseen test days (13–14 April); for the seismic surveys, the model of the first section is applied to the other sections.
+
+### How to run
+
+* **Colab:** select a T4 GPU and run all cells. The data files must be in *My Drive*; the notebook searches for them by name. Outputs are written to `MyDrive/dldas_seismic/<dataset>/`.
+* **Kaggle:** select GPU T4 and turn *Internet* on (needed for `git clone`). Add the data as an input dataset and use *Save & Run All* for long runs. To resume, attach the previous version's output as an input.
+* Rerunning all cells after a disconnect reuses the cached sections, skips finished runs and resumes unfinished ones.
+* Per-dataset settings (sections, band, gain, f-k use, epochs, checkpoint budget) are in the configuration cell of each notebook.
+
+### Results
+
+**Marmousi2: SNR (dB) against the clean section**
+
+| | Random 0 dB | Random −5 dB | Random 0 dB + erratic |
+|---|---|---|---|
+| Noisy input | −0.00 | −5.00 | −2.43 |
+| BP | **2.63** | −2.37 | 0.20 |
+| BP + MF | 0.48 | −0.95 | −0.09 |
+| DLDAS | 2.49 | **2.01** | **2.52** |
+| DLDAS + f-k | 1.02 | 0.67 | 1.02 |
+
+The network output saturates at about 2.0–2.5 dB: a 7 dB gain at −5 dB input and a clear advantage with erratic noise, but no gain over band-pass filtering at 0 dB. On this stacked section the paper's f-k dip filter costs 1.3–1.5 dB, because flat reflectors lie inside its cone around k = 0.
+
+**FORESEE: held-out test days, self-trained (A) vs. pooled eight-day model (B)**
+
+| Window | mean \|LS\| A | mean \|LS\| B | corr A | corr B | energy removed A | energy removed B |
+|---|---|---|---|---|---|---|
+| 13 Apr, active | 0.250 | **0.231** | 0.351 | 0.309 | 0.688 | 0.529 |
+| 13 Apr, quiet | 0.283 | **0.237** | 0.315 | 0.262 | 0.674 | 0.675 |
+| 14 Apr, active | 0.247 | **0.225** | 0.262 | 0.237 | 0.701 | 0.649 |
+| 14 Apr, quiet | 0.276 | **0.232** | 0.333 | 0.258 | 0.594 | 0.674 |
+
+All runs trained 100 epochs. Mode A took 307–348 s per window; Mode B took 2123 s once, followed by prediction only. The pooled model leaks 7–16 % less on the unseen days.
+
+**Overview of all six datasets (self-trained runs, Mode A)**
+
+| Dataset | Runs | Collapsed | Energy removed | Main finding |
+|---|---|---|---|---|
+| Marmousi2 | 3 | 0 | 0.77–0.90 | SNR 2.0–2.5 dB in all cases; +7 dB at −5 dB input |
+| FORESEE (PubDAS) | 4 | 0 | 0.59–0.70 | Pooled 8-day model leaks 7–16 % less on unseen days |
+| Poland | 3 | 1 | 0.87–1.00 | Keeps only the strongest coherent events (ground roll included) |
+| USGS a75_604 | 2 | 0 | 0.16–0.20 | Mild denoising; scan bands removed only by the f-k filter |
+| Utah FORGE | 4 | 2 | 0.84–1.00 | Least successful; only crossline 160 trained normally |
+| F3 | 3 | 0 | 0.26–0.43 | Best field result; keeps reflectors, clinoforms and faults |
+
+Three of the fifteen self-trained seismic runs (Poland shot 293, Utah FORGE inline 85 and crossline 107) collapsed in the same way as SAFOD: the loss stays within 1 % of its first value, early stopping ends training before epoch 30, and the output is close to zero. Simple remedies that keep the method unchanged are to monitor the removed energy during training and restart such runs, to require a minimum number of epochs before early stopping, or to train a pooled model over several sections, as for FORESEE.
+
+### Notes and limitations
+
+* **Learning-rate callback.** Passing a schedule function with two arguments (`upstream_lr(epoch, A=50, lr0=1e-3)`) directly to `LearningRateScheduler` makes Keras call it as `schedule(epoch, current_lr)`, which silently changes the schedule. The extension code wraps it as `lambda epoch: upstream_lr(epoch)`; the FORESEE pooled (Mode B) run uses the corrected callback.
+* **USGS sampling.** The 80 µs record was decimated to the default 2 ms target (×25, 125 samples per trace), which removes most of the Uniboom bandwidth. Keeping the native or a 0.5 ms interval would be more representative.
+* **Seeds.** Collapsed runs were not repeated with other random seeds.
+* Only one synthetic model (Marmousi2) was processed.
+
+### Data sources (extensions)
+
+* Marmousi2: SEG wiki open data (Martin et al., 2006).
+* FORESEE: PubDAS repository (Spica et al., 2023; Zhu et al., 2021).
+* Poland 2-D vibroseis line: SEG wiki open data.
+* USGS a75_604: U.S. Geological Survey Open-File Report 2009-1003 (McMullen et al., 2009).
+* Utah FORGE 3-D seismic: Utah FORGE project (processed time stack, 2018).
+* Netherlands F3: dGB Earth Sciences (via TerraNubis / Kaggle).
+
+The data are not redistributed here.
+
 ## Licences and credit
 
 * Upstream code: MIT, © 2024 DeepWave-KAUST (see `LICENSE`). `Utils/mf.py`, `bp.py` and `fk.py` are GPL-3 ports by Y. Chen, as stated in their headers.
-* The data are not redistributed here; they are downloaded at run time from the GPL-3 repositories above.
-* Please cite the original paper, Lellouch et al. (2021) for the data, and Chen et al. (2023a, 2023b) and Yang et al. (2023) for the benchmarks.
+* The data are not redistributed here; they are downloaded at run time from the GPL-3 repositories above, or obtained from the sources listed under the extensions.
+* Please cite the original paper, Lellouch et al. (2021) for the data, and Chen et al. (2023a, 2023b) and Yang et al. (2023) for the benchmarks. For the extensions, also cite the dataset sources listed above.
