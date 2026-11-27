@@ -1,0 +1,7 @@
+forge_land3d_inline85                    A_self_trained         | meanLS dl 0.0322 fk 0.0317 | corr +0.003 | E_removed dl 1.000 fk 1.000
+forge_land3d_xline107                    A_self_trained         | meanLS dl 0.0364 fk 0.0364 | corr +0.003 | E_removed dl 1.000 fk 1.000
+forge_land3d_inline43                    A_self_trained         | meanLS dl 0.1283 fk 0.1300 | corr +0.185 | E_removed dl 0.958 fk 0.958
+forge_land3d_xline160                    A_self_trained         | meanLS dl 0.3226 fk 0.3157 | corr +0.328 | E_removed dl 0.837 fk 0.841
+forge_land3d_xline107_crossB             B_model_from_inline85  | meanLS dl 0.0324 fk 0.0316 | corr -0.002 | E_removed dl 1.000 fk 1.000
+forge_land3d_inline43_crossB             B_model_from_inline85  | meanLS dl 0.0295 fk 0.0291 | corr -0.003 | E_removed dl 1.000 fk 1.000
+forge_land3d_xline160_crossB             B_model_from_inline85  | meanLS dl 0.0260 fk 0.0256 | corr -0.001 | E_removed dl 1.000 fk 1.000

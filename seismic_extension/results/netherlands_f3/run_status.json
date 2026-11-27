@@ -1,0 +1,12 @@
+{
+  "state": "complete",
+  "dataset": "f3",
+  "job_id": "6856",
+  "node": "gpu-H100-01",
+  "started_at": "2026-11-27T10:55:55.591070+00:00",
+  "tensorflow": "2.18.1",
+  "gpu": "NVIDIA H100 NVL",
+  "finished_at": "2026-11-27T11:27:50.724640+00:00",
+  "arrays": 5,
+  "segy_exports": 6
+}

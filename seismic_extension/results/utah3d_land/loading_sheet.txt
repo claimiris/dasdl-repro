@@ -1,0 +1,86 @@
+===== UofUtah-Forge3D-loading-sheet-01312018.pdf =====
+ Corner 3:_NW________   In-line: 170 
+ Cross-Line: 1 
+ 
+Xcoord: 332874.25  
+Ycoord: 4265002.50 
+ 
+ 
+ 
+ Corner 4:_NE________  In-line: 170 
+ Cross-Line: 213  
+ 
+Xcoord: 338173.44   
+Ycoord: 4264910.00 
+ 
+ 
+ 
+ 
+ 
+Direction:    
+ E   
+ Az = 1 degree 
+ 
+ 
+ 
+ 
+ 
+  
+ 
+      
+ 
+Corner 1:_SW________  
+In-Line: 1 
+ Cross-Line: 1   
+ 
+Xcoord: 332800.50  
+Ycoord: 4260778.00 
+ 
+ 
+Corner 2:_SE_________  
+In-Line: 1 
+ Cross-Line: 213 
+ 
+Xcoord: 338099.69  
+Ycoord: 4360685.50 
+ 
+ 
+Number of In-Lines: 170  
+IL Spacing(bin width): 25 m 
+ Record Length: 4000 ms 
+ 
+Datum: 1800 m ASL 
+Number of Cross-Lines : 213  
+XL Spacing(bin width): 25 m 
+  Sample Rate: 1 ms 
+ 
+Replacement Vel: 2500 m/sec 
+ 
+ 
+O/P FORMAT: SEG-Y  DATA SAMPLES: IBM 32-Bit Floating Point 
+   BIN MID-POINT HEADER LOCATIONS: 32-Bit Integer 
+ In-Line Number Bytes 9-12; Cross-Line Number Bytes 13-16,    Bin Number  Bytes 21-24 X-Coord Bytes 81-84,Y-Coord Bytes 85-88 ;   Elevation Bytes 41-44  
+Output Media:  Digital 
+ 
+Land Survey:  UTM zone 12N 
+             
+CLIENT:   
+University of Utah 
+  
+DATE: January 31st, 2018 
+ 
+PROJECT NAME:   
+Forge 3D                                 
+ 
+COUNTY, STATE:   
+Beaver Co., UT 
+ 
+ 
+Cross-Lines 
+     
+ 
+In-Lines 
+ 
+ 
+ 
+ 

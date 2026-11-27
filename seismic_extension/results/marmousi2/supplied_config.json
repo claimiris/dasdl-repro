@@ -1,0 +1,71 @@
+{
+  "name": "marmousi2",
+  "title": "Marmousi2 (synthetic)",
+  "kind": "synthetic",
+  "candidates": [
+    "SYNTHETIC_time.segy",
+    "SYNTHETIC_time.sgy",
+    "SYNTHETIC_time.segy.tar",
+    "elastic-marmousi-model.tar.gz",
+    "elastic-marmousi-model.tgz",
+    "elastic-marmousi-model.tar"
+  ],
+  "member_patterns": [
+    [
+      "*SYNTHETIC_time.segy.tar",
+      "*SYNTHETIC_time.segy",
+      "*SYNTHETIC_time.sgy"
+    ],
+    [
+      "*.segy",
+      "*.sgy",
+      "*.seg"
+    ]
+  ],
+  "stop_after_first": true,
+  "prefer": "SYNTHETIC",
+  "downloads": [],
+  "search_roots": null,
+  "dt_override": null,
+  "geometry": "auto",
+  "sections": "auto",
+  "n_sections": 1,
+  "nx_max": 960,
+  "nt_max": 2000,
+  "dt_target": 0.002,
+  "t0": "auto",
+  "flo": null,
+  "fhi": null,
+  "flo_min": 2.0,
+  "band_thr_db": -20,
+  "gain": "auto",
+  "tpow": 1.0,
+  "fk_final": "auto",
+  "noise_cases": [
+    {
+      "name": "random_0dB",
+      "random_snr_db": 0.0
+    },
+    {
+      "name": "random_-5dB",
+      "random_snr_db": -5.0
+    },
+    {
+      "name": "mixed_0dB_erratic",
+      "random_snr_db": 0.0,
+      "erratic_frac": 0.03,
+      "erratic_amp": 5.0
+    }
+  ],
+  "train": {
+    "epochs": 100,
+    "batch_size": 128,
+    "patience": 5,
+    "train_ratio": 1.0,
+    "seed": 0,
+    "verbose": 2,
+    "keep_last": null,
+    "ckpt_budget_gb": "auto"
+  },
+  "root": null
+}

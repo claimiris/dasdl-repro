@@ -1,0 +1,66 @@
+{
+  "name": "poland_land2d",
+  "title": "Poland 2D land vibroseis",
+  "kind": "real",
+  "candidates": [
+    "Line_001.sgy",
+    "Line_001.segy",
+    "2D_Land_vibro_data_2ms.tgz",
+    "2D_Land_vibro_data_2ms.tar.gz",
+    "2D_Land_vibro_data_2ms.tar"
+  ],
+  "member_patterns": [
+    [
+      "*.sgy",
+      "*.segy",
+      "*.seg",
+      "*.sps",
+      "*.rps",
+      "*.xps",
+      "*.s",
+      "*.r",
+      "*.x",
+      "*.txt",
+      "*.pdf",
+      "*.doc",
+      "*.docx",
+      "*.xls",
+      "*.xlsx",
+      "*.csv",
+      "*.log",
+      "*.obs"
+    ]
+  ],
+  "prefer": "Line_001",
+  "downloads": [],
+  "search_roots": [
+    "/userhome/btech/k.aryan/ML-Research/Seismic_Run/data/poland"
+  ],
+  "dt_override": null,
+  "geometry": "shot",
+  "sections": "auto",
+  "n_sections": 3,
+  "nx_max": 960,
+  "nt_max": 2000,
+  "dt_target": 0.002,
+  "t0": 0.0,
+  "flo": null,
+  "fhi": null,
+  "flo_min": 3.0,
+  "band_thr_db": -20,
+  "gain": "agc",
+  "agc_win": 0.5,
+  "fk_final": true,
+  "mode_a_all": true,
+  "train": {
+    "epochs": 100,
+    "batch_size": 128,
+    "patience": 5,
+    "train_ratio": 1.0,
+    "seed": 0,
+    "verbose": 2,
+    "keep_last": null,
+    "ckpt_budget_gb": "auto"
+  },
+  "root": "/userhome/btech/k.aryan/ML-Research/Seismic_Run/provided_runs/poland"
+}

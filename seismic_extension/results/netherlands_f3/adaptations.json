@@ -1,0 +1,23 @@
+{
+  "notebook": "DLDAS_F3_3D_marine.ipynb",
+  "notebook_sha256": "ac1d74db67f0506cc253bf59eb8f185f82cb26941953c17ac89213fe1a4ef1fb",
+  "changes": [
+    "Local dataset/output paths",
+    "Reuse installed TensorFlow 2.18.1 and tf_keras 2.18",
+    "Enable XLA compilation of unchanged network and optimizer graph",
+    "Automatic storage budget 10 GB per dataset using the supplied checkpoint-pruning fallback; best/latest and optimizer resume retained",
+    "Noninteractive display; plots are still written by original routines"
+  ],
+  "parameter_changes": {
+    "search_roots": [
+      null,
+      [
+        "/userhome/btech/k.aryan/ML-Research/Seismic_Run/data/f3"
+      ]
+    ],
+    "root": [
+      null,
+      "/userhome/btech/k.aryan/ML-Research/Seismic_Run/provided_runs/f3"
+    ]
+  }
+}

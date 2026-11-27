@@ -1,0 +1,56 @@
+{
+  "name": "usgs_marine2d",
+  "title": "USGS 2D marine a75_604",
+  "kind": "real",
+  "candidates": [
+    "a75_604.segy",
+    "a75_604.sgy",
+    "a75_604.zip"
+  ],
+  "member_patterns": [
+    [
+      "*.segy",
+      "*.sgy",
+      "*.seg",
+      "*.txt",
+      "*.xml",
+      "*.htm",
+      "*.html",
+      "*.nav",
+      "*.csv",
+      "*.pdf"
+    ]
+  ],
+  "prefer": "a75_604",
+  "downloads": [],
+  "search_roots": [
+    "/userhome/btech/k.aryan/ML-Research/Seismic_Run/data/usgs"
+  ],
+  "dt_override": null,
+  "geometry": "auto",
+  "sections": "auto",
+  "n_sections": 2,
+  "nx_max": 960,
+  "nt_max": 2000,
+  "dt_target": 0.002,
+  "t0": "auto",
+  "flo": null,
+  "fhi": null,
+  "flo_min": 3.0,
+  "band_thr_db": -20,
+  "gain": "auto",
+  "agc_win": 0.5,
+  "fk_final": "auto",
+  "mode_a_all": true,
+  "train": {
+    "epochs": 100,
+    "batch_size": 128,
+    "patience": 5,
+    "train_ratio": 1.0,
+    "seed": 0,
+    "verbose": 2,
+    "keep_last": null,
+    "ckpt_budget_gb": "auto"
+  },
+  "root": "/userhome/btech/k.aryan/ML-Research/Seismic_Run/provided_runs/usgs"
+}

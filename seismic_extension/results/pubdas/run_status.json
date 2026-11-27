@@ -1,0 +1,12 @@
+{
+  "state": "complete",
+  "started_at": "2026-11-26T18:38:44.745673+00:00",
+  "job_id": "6849",
+  "node": "gpu-H100-01",
+  "tensorflow": "2.18.1",
+  "upstream_commit": "d6c2ad6f00eecd059e2d090273724263fc423941",
+  "finished_at": "2026-11-26T19:38:02.004382+00:00",
+  "comparison_figures": 4,
+  "metric_rows": 8,
+  "array_files": 8
+}

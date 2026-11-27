@@ -1,0 +1,23 @@
+{
+  "notebook": "DLDAS_Marmousi2_synthetic.ipynb",
+  "notebook_sha256": "280b2d05640264675f526547b9fe6ce7cfb34394ed32dbb71b4275d18cee4aef",
+  "changes": [
+    "Local dataset/output paths",
+    "Reuse installed TensorFlow 2.18.1 and tf_keras 2.18",
+    "Enable XLA compilation of unchanged network and optimizer graph",
+    "Automatic storage budget 10 GB per dataset using the supplied checkpoint-pruning fallback; best/latest and optimizer resume retained",
+    "Noninteractive display; plots are still written by original routines"
+  ],
+  "parameter_changes": {
+    "search_roots": [
+      null,
+      [
+        "/userhome/btech/k.aryan/ML-Research/Seismic_Run/data/marmousi"
+      ]
+    ],
+    "root": [
+      null,
+      "/userhome/btech/k.aryan/ML-Research/Seismic_Run/provided_runs/marmousi"
+    ]
+  }
+}

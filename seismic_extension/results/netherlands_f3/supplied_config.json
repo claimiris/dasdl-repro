@@ -1,0 +1,50 @@
+{
+  "name": "f3_marine3d",
+  "title": "Netherlands F3 3D marine",
+  "kind": "real",
+  "candidates": [
+    "f3_seismic.sgy",
+    "f3_seismic.segy"
+  ],
+  "member_patterns": [],
+  "downloads": [],
+  "search_roots": null,
+  "dt_override": null,
+  "geometry": "3d",
+  "sections": [
+    [
+      "inline",
+      0.5
+    ],
+    [
+      "xline",
+      0.5
+    ],
+    [
+      "inline",
+      0.25
+    ]
+  ],
+  "nx_max": 960,
+  "nt_max": 2000,
+  "dt_target": null,
+  "t0": 0.0,
+  "flo": null,
+  "fhi": null,
+  "flo_min": 3.0,
+  "band_thr_db": -20,
+  "gain": "none",
+  "fk_final": false,
+  "mode_a_all": true,
+  "train": {
+    "epochs": 100,
+    "batch_size": 128,
+    "patience": 5,
+    "train_ratio": 1.0,
+    "seed": 0,
+    "verbose": 2,
+    "keep_last": null,
+    "ckpt_budget_gb": "auto"
+  },
+  "root": null
+}

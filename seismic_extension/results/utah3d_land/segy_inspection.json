@@ -1,0 +1,92 @@
+{
+  "path": "/kaggle/input/datasets/aastha0128/3d-land/Processed-Stack-and-Depth/Forge3d_5Dfloatstack_01312018.sgy",
+  "size_GB": 0.58819884,
+  "n_traces": 36210,
+  "n_samples": 4001,
+  "dt_s": 0.001,
+  "record_length_s": 4.0,
+  "format": 1,
+  "format_name": "IBM float32",
+  "endian": "big",
+  "extended_text_headers": 0,
+  "fields": {
+    "FieldRecord": {
+      "min": 1,
+      "max": 170,
+      "n_unique": 170
+    },
+    "TraceNumber": {
+      "min": 1,
+      "max": 213,
+      "n_unique": 213
+    },
+    "CDP": {
+      "min": 1,
+      "max": 36210,
+      "n_unique": 36210
+    },
+    "offset": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "TraceIdentificationCode": {
+      "min": 1,
+      "max": 2,
+      "n_unique": 2
+    },
+    "SourceX": {
+      "min": 33322594,
+      "max": 33322594,
+      "n_unique": 1
+    },
+    "GroupX": {
+      "min": 332801,
+      "max": 338173,
+      "n_unique": 5373
+    },
+    "CDP_X": {
+      "min": 33280050,
+      "max": 33817344,
+      "n_unique": 36210
+    },
+    "CDP_Y": {
+      "min": 426068550,
+      "max": 426500250,
+      "n_unique": 8635
+    },
+    "INLINE_3D": {
+      "min": 1,
+      "max": 170,
+      "n_unique": 170
+    },
+    "CROSSLINE_3D": {
+      "min": 1,
+      "max": 213,
+      "n_unique": 213
+    },
+    "ShotPoint": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "SourceGroupScalar": {
+      "min": -100,
+      "max": -100,
+      "n_unique": 1
+    },
+    "TRACE_SAMPLE_COUNT": {
+      "min": 4001,
+      "max": 4001,
+      "n_unique": 1
+    },
+    "TRACE_SAMPLE_INTERVAL": {
+      "min": 1000,
+      "max": 1000,
+      "n_unique": 1
+    }
+  },
+  "geometry": "3d",
+  "textual_header": "C01 Client: University of Utah Dataset: Forge3D_5Dfloatstack_01312018.sgy\nC02 Project: Forge 3D  stack and floating datum with 5D Trace Interpolation\nC03 Area:   Beaver Co., UT\nC04 Date of file: January 31, 2018\nC05 Media ID: 01312018-1  Media Format: SEG-Y, IBM 32-bit float, 4sec, 1ms\nC06 Recorded By: Paragon Geophysical (2017)\nC07 Source Type: Vib, 4 swps, Linear sweep 4-84hz, 12s sweep\nC08\nC09 Source Interval: 50 meters          Source Line Interval: 375.55 m\nC10 Receiver Interval: 50 meters        Receiver Line Interval: 200 m\nC11 Sample Interval: 1ms  Record Length: 4s   Data Samples/Trace: 4000\nC12 Datum: 1800 m ASL                      Replacement Vel: 2500 m/s\nC13\nC14              Key Header Word Byte Locations:\nC15     Description             Byte Loc.             Format\nC16 Inline                      9-12                  4i\nC17 Xline                       13-16                 4i\nC18 CDP-X                       81-84                 4i\nC19 CDP-Y                       85-89                 4i\nC20 CDP_elev                    41-44                 4i\nC21 FNL_stat                    103-106               4i\nC22\nC23 Processing: geometry extract, gain recovery, trace\nC24 equalization, min phase filter, surface consistent spiking\nC25 deconvolution, refraction statics, velocity analysis,\nC26 residual statics, external model trim statics, top mute,\nC27 5D Interpolation, velocity analysis, CDP Stack (floating datum),\nC28 time variant scaling, output to SEG-Y (4sec, 1ms).\nC29\nC30\nC31 Bin Definition: NAD 83, UTM 12N (meters)\nC32     Coord:\nC33     Inline   Xline      CDP       X-Coord         Y-Coord\nC34     1        1     (SW) 1         332800.50       4260778.00\nC35     1        213   (SE) 213       338099.69       4360685.50\nC36     170      1     (NW) 35998     332874.25       4265002.50\nC37     170      213   (NE) 36210     338173.44       4264910.00\nC38\nC39     Bin Azimuth: 1 degrees     Bin Definition: 25 m by 25 m\nC40 Processed by STAR Geophysics, INC.   Oklahoma City, OK USA  Jan 2018",
+  "metadata_files": []
+}

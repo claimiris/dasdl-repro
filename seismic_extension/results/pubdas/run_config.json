@@ -1,0 +1,48 @@
+{
+  "train_days": [
+    "20190405",
+    "20190406",
+    "20190407",
+    "20190408",
+    "20190409",
+    "20190410",
+    "20190411",
+    "20190412"
+  ],
+  "test_days": [
+    "20190413",
+    "20190414"
+  ],
+  "window_samples": 2000,
+  "window_channels": 960,
+  "first_channel": 100,
+  "sampling_rate_hz": 125,
+  "bandpass_hz": [
+    1,
+    50
+  ],
+  "active_per_day": 1,
+  "quiet_per_day": 1,
+  "pooled_patch_fraction": 0.5,
+  "epochs_max": 100,
+  "batch_size": 128,
+  "seed": 0,
+  "patch_shape": [
+    48,
+    48
+  ],
+  "patch_shift": [
+    8,
+    8
+  ],
+  "D1": 1024,
+  "adaptations": [
+    "Colab paths replaced with server paths",
+    "Independent preprocessing windows use CPU workers",
+    "Noninteractive figures",
+    "Save both modes as NPZ arrays",
+    "Atomic metrics writes",
+    "Compile unchanged model and Adam update graph with XLA for H100 performance",
+    "Fix pooled learning-rate callback signature so current LR is not treated as the epoch cutoff"
+  ]
+}

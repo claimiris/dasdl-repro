@@ -1,0 +1,96 @@
+{
+  "path": "/userhome/btech/k.aryan/ML-Research/Seismic_Run/data/usgs/a75_604.segy",
+  "size_GB": 0.04281,
+  "n_traces": 3360,
+  "n_samples": 3125,
+  "dt_s": 8e-05,
+  "record_length_s": 0.24992000000000003,
+  "format": 1,
+  "format_name": "IBM float32",
+  "endian": "big",
+  "extended_text_headers": 0,
+  "fields": {
+    "FieldRecord": {
+      "min": 1,
+      "max": 3360,
+      "n_unique": 3360
+    },
+    "TraceNumber": {
+      "min": 1,
+      "max": 1,
+      "n_unique": 1
+    },
+    "CDP": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "offset": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "TraceIdentificationCode": {
+      "min": 1,
+      "max": 1,
+      "n_unique": 1
+    },
+    "SourceX": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "GroupX": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "CDP_X": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "CDP_Y": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "INLINE_3D": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "CROSSLINE_3D": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "ShotPoint": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "SourceGroupScalar": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "TRACE_SAMPLE_COUNT": {
+      "min": 3125,
+      "max": 3125,
+      "n_unique": 1
+    },
+    "TRACE_SAMPLE_INTERVAL": {
+      "min": 80,
+      "max": 80,
+      "n_unique": 1
+    }
+  },
+  "geometry": "traces",
+  "textual_header": "C\nC Line from file:  a75%604                                                     \u0080\nC      This SEGY file was created by Kate McMullen, USGS Woods Hole            \u0080\nC      from a scanned tiff image of the original paper field                   \u0080\nC      record. The image was rotated (if needed), cropped to the data          \u0080\nC      window, and resampled to match sample and shot rate (February 2009).    \u0080\nC      File was converted using tif2segy, netpbm, and Seismic Unix             \u0080\nC      Author of tif2segy script is Andrew MacRae (andrew.macrae at smu.ca)    \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080\nC                                                                              \u0080",
+  "independent_reader_check": {
+    "passed": true,
+    "reader": "segyio",
+    "max_abs_difference": 0.0
+  }
+}

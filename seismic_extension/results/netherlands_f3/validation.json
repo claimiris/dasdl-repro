@@ -1,0 +1,76 @@
+{
+  "arrays": [
+    {
+      "file": "f3_marine3d_inline250.npz",
+      "shape": [
+        255,
+        901
+      ],
+      "finite": true
+    },
+    {
+      "file": "f3_marine3d_inline250_crossB.npz",
+      "shape": [
+        255,
+        901
+      ],
+      "finite": true
+    },
+    {
+      "file": "f3_marine3d_inline400.npz",
+      "shape": [
+        255,
+        901
+      ],
+      "finite": true
+    },
+    {
+      "file": "f3_marine3d_xline750.npz",
+      "shape": [
+        255,
+        601
+      ],
+      "finite": true
+    },
+    {
+      "file": "f3_marine3d_xline750_crossB.npz",
+      "shape": [
+        255,
+        601
+      ],
+      "finite": true
+    }
+  ],
+  "segy_exports": [
+    {
+      "file": "f3_marine3d_inline250_denoised.sgy",
+      "traces": 901,
+      "samples": 255
+    },
+    {
+      "file": "f3_marine3d_inline250_input_BP.sgy",
+      "traces": 901,
+      "samples": 255
+    },
+    {
+      "file": "f3_marine3d_inline400_denoised.sgy",
+      "traces": 901,
+      "samples": 255
+    },
+    {
+      "file": "f3_marine3d_inline400_input_BP.sgy",
+      "traces": 901,
+      "samples": 255
+    },
+    {
+      "file": "f3_marine3d_xline750_denoised.sgy",
+      "traces": 601,
+      "samples": 255
+    },
+    {
+      "file": "f3_marine3d_xline750_input_BP.sgy",
+      "traces": 601,
+      "samples": 255
+    }
+  ]
+}

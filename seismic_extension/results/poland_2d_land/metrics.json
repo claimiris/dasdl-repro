@@ -1,0 +1,297 @@
+{
+  "poland_land2d_shot356": {
+    "mode": "A_self_trained",
+    "section": {
+      "kind": "shot",
+      "key": 356,
+      "label": "shot356",
+      "geometry": "shot",
+      "n_traces": 284,
+      "first_trace": 35500,
+      "last_trace": 35783,
+      "decim": 1,
+      "dt": 0.002,
+      "t_start_s": 0.0,
+      "nt": 1501,
+      "nx": 284,
+      "dx_m": null,
+      "gain": "agc",
+      "flo": 6.92871419053964,
+      "fhi": 111.12591605596269,
+      "k": 17630.66021241922,
+      "bad_traces": [
+        0,
+        1,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150
+      ]
+    },
+    "epochs": 100,
+    "best_epoch": 100,
+    "best_loss": 24.59455108642578,
+    "fit_seconds": 1098.6072144508362,
+    "final_output": "DLDAS + f-k dip",
+    "dl_vs_BP": {
+      "mean_abs_local_similarity": 0.32239455864843275,
+      "p99_abs_local_similarity": 0.621655000735895,
+      "global_correlation_signal_noise": 0.27049657883548817,
+      "energy_ratio_removed": 0.8847450586965342
+    },
+    "den_vs_BP": {
+      "mean_abs_local_similarity": 0.3220732949975688,
+      "p99_abs_local_similarity": 0.6209943756476332,
+      "global_correlation_signal_noise": 0.27038887382887755,
+      "energy_ratio_removed": 0.8848066426498833
+    },
+    "BPMF_vs_BP": {
+      "mean_abs_local_similarity": 0.4478084856037416,
+      "p99_abs_local_similarity": 0.5593880088942337,
+      "global_correlation_signal_noise": 0.3867215191391881,
+      "energy_ratio_removed": 0.019968858567709927
+    }
+  },
+  "poland_land2d_shot293": {
+    "mode": "A_self_trained",
+    "section": {
+      "kind": "shot",
+      "key": 293,
+      "label": "shot293",
+      "geometry": "shot",
+      "n_traces": 284,
+      "first_trace": 17608,
+      "last_trace": 17891,
+      "decim": 1,
+      "dt": 0.002,
+      "t_start_s": 0.0,
+      "nt": 1501,
+      "nx": 284,
+      "dx_m": null,
+      "gain": "agc",
+      "flo": 6.92871419053964,
+      "fhi": 111.52564956695535,
+      "k": 20758.493482307447,
+      "bad_traces": [
+        0,
+        1,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150
+      ]
+    },
+    "epochs": 29,
+    "best_epoch": 24,
+    "best_loss": 25.710338592529297,
+    "fit_seconds": 301.6167004108429,
+    "final_output": "DLDAS + f-k dip",
+    "dl_vs_BP": {
+      "mean_abs_local_similarity": 0.01691253980444969,
+      "p99_abs_local_similarity": 0.0587526830104496,
+      "global_correlation_signal_noise": -0.0005371231108960375,
+      "energy_ratio_removed": 0.9999972850704091
+    },
+    "den_vs_BP": {
+      "mean_abs_local_similarity": 0.017069494955587714,
+      "p99_abs_local_similarity": 0.0600277082905838,
+      "global_correlation_signal_noise": -0.0003057264092907151,
+      "energy_ratio_removed": 0.9999968424466479
+    },
+    "BPMF_vs_BP": {
+      "mean_abs_local_similarity": 0.4601525468936219,
+      "p99_abs_local_similarity": 0.5586665995639739,
+      "global_correlation_signal_noise": 0.4068690645757655,
+      "energy_ratio_removed": 0.020369164665423888
+    }
+  },
+  "poland_land2d_shot419": {
+    "mode": "A_self_trained",
+    "section": {
+      "kind": "shot",
+      "key": 419,
+      "label": "shot419",
+      "geometry": "shot",
+      "n_traces": 284,
+      "first_trace": 53392,
+      "last_trace": 53675,
+      "decim": 1,
+      "dt": 0.002,
+      "t_start_s": 0.0,
+      "nt": 1501,
+      "nx": 284,
+      "dx_m": null,
+      "gain": "agc",
+      "flo": 6.92871419053964,
+      "fhi": 111.92538307794803,
+      "k": 17399.523656801488,
+      "bad_traces": [
+        0,
+        1,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148
+      ]
+    },
+    "epochs": 100,
+    "best_epoch": 100,
+    "best_loss": 24.078840255737305,
+    "fit_seconds": 970.5737738609314,
+    "final_output": "DLDAS + f-k dip",
+    "dl_vs_BP": {
+      "mean_abs_local_similarity": 0.3040539726501495,
+      "p99_abs_local_similarity": 0.6272745487587339,
+      "global_correlation_signal_noise": 0.2044232611627683,
+      "energy_ratio_removed": 0.8660093986782741
+    },
+    "den_vs_BP": {
+      "mean_abs_local_similarity": 0.3037032248047934,
+      "p99_abs_local_similarity": 0.6264835239052616,
+      "global_correlation_signal_noise": 0.2043200053230114,
+      "energy_ratio_removed": 0.86608792182127
+    },
+    "BPMF_vs_BP": {
+      "mean_abs_local_similarity": 0.4573462188747636,
+      "p99_abs_local_similarity": 0.601206132850878,
+      "global_correlation_signal_noise": 0.397573300063887,
+      "energy_ratio_removed": 0.024672367379174408
+    }
+  },
+  "poland_land2d_shot293_crossB": {
+    "mode": "B_model_from_shot356",
+    "section": {
+      "kind": "shot",
+      "key": 293,
+      "label": "shot293",
+      "geometry": "shot",
+      "n_traces": 284,
+      "first_trace": 17608,
+      "last_trace": 17891,
+      "decim": 1,
+      "dt": 0.002,
+      "t_start_s": 0.0,
+      "nt": 1501,
+      "nx": 284,
+      "dx_m": null,
+      "gain": "agc",
+      "flo": 6.92871419053964,
+      "fhi": 111.52564956695535,
+      "k": 20758.493482307447,
+      "bad_traces": [
+        0,
+        1,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150
+      ]
+    },
+    "dl_vs_BP": {
+      "mean_abs_local_similarity": 0.25767341321507753,
+      "p99_abs_local_similarity": 0.5435809956754636,
+      "global_correlation_signal_noise": 0.23160059116263332,
+      "energy_ratio_removed": 0.9500890238763064
+    },
+    "den_vs_BP": {
+      "mean_abs_local_similarity": 0.2579474276906864,
+      "p99_abs_local_similarity": 0.5439419350519236,
+      "global_correlation_signal_noise": 0.23178291820499042,
+      "energy_ratio_removed": 0.9500761914350662
+    }
+  },
+  "poland_land2d_shot419_crossB": {
+    "mode": "B_model_from_shot356",
+    "section": {
+      "kind": "shot",
+      "key": 419,
+      "label": "shot419",
+      "geometry": "shot",
+      "n_traces": 284,
+      "first_trace": 53392,
+      "last_trace": 53675,
+      "decim": 1,
+      "dt": 0.002,
+      "t_start_s": 0.0,
+      "nt": 1501,
+      "nx": 284,
+      "dx_m": null,
+      "gain": "agc",
+      "flo": 6.92871419053964,
+      "fhi": 111.92538307794803,
+      "k": 17399.523656801488,
+      "bad_traces": [
+        0,
+        1,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148
+      ]
+    },
+    "dl_vs_BP": {
+      "mean_abs_local_similarity": 0.2454776050354356,
+      "p99_abs_local_similarity": 0.5330226026311716,
+      "global_correlation_signal_noise": 0.21226802827132343,
+      "energy_ratio_removed": 0.9680836796075606
+    },
+    "den_vs_BP": {
+      "mean_abs_local_similarity": 0.24585304377425432,
+      "p99_abs_local_similarity": 0.5333765000750675,
+      "global_correlation_signal_noise": 0.21241167517348356,
+      "energy_ratio_removed": 0.9680833371325722
+    }
+  }
+}

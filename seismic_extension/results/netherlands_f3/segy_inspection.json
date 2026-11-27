@@ -1,0 +1,96 @@
+{
+  "path": "/userhome/btech/k.aryan/ML-Research/Seismic_Run/data/f3/f3_seismic.sgy",
+  "size_GB": 0.68229486,
+  "n_traces": 541501,
+  "n_samples": 255,
+  "dt_s": 0.005,
+  "record_length_s": 1.27,
+  "format": 1,
+  "format_name": "IBM float32",
+  "endian": "big",
+  "extended_text_headers": 0,
+  "fields": {
+    "FieldRecord": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "TraceNumber": {
+      "min": 0,
+      "max": 541500,
+      "n_unique": 541501
+    },
+    "CDP": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "offset": {
+      "min": 1,
+      "max": 1,
+      "n_unique": 1
+    },
+    "TraceIdentificationCode": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "SourceX": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "GroupX": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "CDP_X": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "CDP_Y": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "INLINE_3D": {
+      "min": 100,
+      "max": 700,
+      "n_unique": 601
+    },
+    "CROSSLINE_3D": {
+      "min": 300,
+      "max": 1200,
+      "n_unique": 901
+    },
+    "ShotPoint": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "SourceGroupScalar": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "TRACE_SAMPLE_COUNT": {
+      "min": 255,
+      "max": 255,
+      "n_unique": 1
+    },
+    "TRACE_SAMPLE_INTERVAL": {
+      "min": 5000,
+      "max": 5000,
+      "n_unique": 1
+    }
+  },
+  "geometry": "3d",
+  "textual_header": "C 1 DATE 2024-03-30\nC 2 AN INCREASE IN AMPLITUDE EQUALS AN INCREASE IN ACOUSTIC IMPEDANCE\nC 3 Written by libsegyio (python)\nC 4\nC 5\nC 6\nC 7\nC 8\nC 9\nC10\nC11 TRACE HEADER POSITION:\nC12   INLINE BYTES 189-193    \u00a6 OFFSET BYTES 037-041\nC13   CROSSLINE BYTES 193-197 \u00a6\nC14\nC15 END EBCDIC HEADER\nC16\nC17\nC18\nC19\nC20\nC21\nC22\nC23\nC24\nC25\nC26\nC27\nC28\nC29\nC30\nC31\nC32\nC33\nC34\nC35\nC36\nC37\nC38\nC39\nC40                                                                            \u0080",
+  "independent_reader_check": {
+    "passed": true,
+    "reader": "segyio",
+    "max_abs_difference": 0.0
+  }
+}

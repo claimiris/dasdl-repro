@@ -1,0 +1,3 @@
+marmousi2_random_0dB                     in  -0.00 dB | BP   2.63 | BP+MF   0.48 | DLDAS   2.49 | DLDAS+fk   1.02 | LS 0.226 | ep 100 (best 100)
+marmousi2_random_-5dB                    in  -5.00 dB | BP  -2.37 | BP+MF  -0.95 | DLDAS   2.01 | DLDAS+fk   0.67 | LS 0.187 | ep 100 (best 100)
+marmousi2_mixed_0dB_erratic              in  -2.43 dB | BP   0.20 | BP+MF  -0.09 | DLDAS   2.52 | DLDAS+fk   1.02 | LS 0.194 | ep 100 (best 100)

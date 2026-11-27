@@ -1,0 +1,230 @@
+{
+  "f3_marine3d_inline400": {
+    "mode": "A_self_trained",
+    "section": {
+      "kind": "inline",
+      "key": 400,
+      "label": "inline400",
+      "geometry": "3d",
+      "il_xl_bytes": [
+        188,
+        192
+      ],
+      "n_traces": 901,
+      "first_trace": 270300,
+      "last_trace": 271200,
+      "decim": 1,
+      "dt": 0.005,
+      "t_start_s": 0.0,
+      "nt": 255,
+      "nx": 901,
+      "dx_m": null,
+      "gain": "none",
+      "flo": 3.0,
+      "fhi": 47.99999999999999,
+      "k": 124.96439573527691,
+      "bad_traces": []
+    },
+    "epochs": 100,
+    "best_epoch": 100,
+    "best_loss": 11.51845645904541,
+    "fit_seconds": 903.8869392871857,
+    "final_output": "DLDAS network only",
+    "dl_vs_BP": {
+      "mean_abs_local_similarity": 0.25318050580976176,
+      "p99_abs_local_similarity": 0.6029626212284538,
+      "global_correlation_signal_noise": 0.22458590590033972,
+      "energy_ratio_removed": 0.4285562479642832
+    },
+    "den_vs_BP": {
+      "mean_abs_local_similarity": 0.2670624161013839,
+      "p99_abs_local_similarity": 0.700806395636536,
+      "global_correlation_signal_noise": 0.26163925744424904,
+      "energy_ratio_removed": 0.5447031665239745
+    },
+    "BPMF_vs_BP": {
+      "mean_abs_local_similarity": 0.4378878364794507,
+      "p99_abs_local_similarity": 0.5952245375537785,
+      "global_correlation_signal_noise": 0.45359436206107356,
+      "energy_ratio_removed": 0.07855675587319474
+    }
+  },
+  "f3_marine3d_xline750": {
+    "mode": "A_self_trained",
+    "section": {
+      "kind": "xline",
+      "key": 750,
+      "label": "xline750",
+      "geometry": "3d",
+      "il_xl_bytes": [
+        188,
+        192
+      ],
+      "n_traces": 601,
+      "first_trace": 450,
+      "last_trace": 541050,
+      "decim": 1,
+      "dt": 0.005,
+      "t_start_s": 0.0,
+      "nt": 255,
+      "nx": 601,
+      "dx_m": null,
+      "gain": "none",
+      "flo": 3.0,
+      "fhi": 51.764705882352935,
+      "k": 134.89780061233907,
+      "bad_traces": []
+    },
+    "epochs": 100,
+    "best_epoch": 100,
+    "best_loss": 8.240643501281738,
+    "fit_seconds": 695.2424943447113,
+    "final_output": "DLDAS network only",
+    "dl_vs_BP": {
+      "mean_abs_local_similarity": 0.2135722001810263,
+      "p99_abs_local_similarity": 0.620454481209294,
+      "global_correlation_signal_noise": 0.15533848254156865,
+      "energy_ratio_removed": 0.25850481374189876
+    },
+    "den_vs_BP": {
+      "mean_abs_local_similarity": 0.2550403174528133,
+      "p99_abs_local_similarity": 0.6501566870815387,
+      "global_correlation_signal_noise": 0.2033351149523597,
+      "energy_ratio_removed": 0.3800493472148424
+    },
+    "BPMF_vs_BP": {
+      "mean_abs_local_similarity": 0.42360723974197084,
+      "p99_abs_local_similarity": 0.5788180526329592,
+      "global_correlation_signal_noise": 0.4368536013718851,
+      "energy_ratio_removed": 0.08372747471730731
+    }
+  },
+  "f3_marine3d_inline250": {
+    "mode": "A_self_trained",
+    "section": {
+      "kind": "inline",
+      "key": 250,
+      "label": "inline250",
+      "geometry": "3d",
+      "il_xl_bytes": [
+        188,
+        192
+      ],
+      "n_traces": 901,
+      "first_trace": 135150,
+      "last_trace": 136050,
+      "decim": 1,
+      "dt": 0.005,
+      "t_start_s": 0.0,
+      "nt": 255,
+      "nx": 901,
+      "dx_m": null,
+      "gain": "none",
+      "flo": 3.0,
+      "fhi": 52.70588235294117,
+      "k": 111.38859111071437,
+      "bad_traces": []
+    },
+    "epochs": 100,
+    "best_epoch": 100,
+    "best_loss": 8.474773406982422,
+    "fit_seconds": 753.6054713726044,
+    "final_output": "DLDAS network only",
+    "dl_vs_BP": {
+      "mean_abs_local_similarity": 0.331020824750946,
+      "p99_abs_local_similarity": 0.6581102842902484,
+      "global_correlation_signal_noise": 0.2984387312774656,
+      "energy_ratio_removed": 0.25699508787503456
+    },
+    "den_vs_BP": {
+      "mean_abs_local_similarity": 0.2984275456130375,
+      "p99_abs_local_similarity": 0.6644615779537472,
+      "global_correlation_signal_noise": 0.2880380682410398,
+      "energy_ratio_removed": 0.3363323707045316
+    },
+    "BPMF_vs_BP": {
+      "mean_abs_local_similarity": 0.4295795861139,
+      "p99_abs_local_similarity": 0.5850145146982294,
+      "global_correlation_signal_noise": 0.42630274669890805,
+      "energy_ratio_removed": 0.08542929002776836
+    }
+  },
+  "f3_marine3d_xline750_crossB": {
+    "mode": "B_model_from_inline400",
+    "section": {
+      "kind": "xline",
+      "key": 750,
+      "label": "xline750",
+      "geometry": "3d",
+      "il_xl_bytes": [
+        188,
+        192
+      ],
+      "n_traces": 601,
+      "first_trace": 450,
+      "last_trace": 541050,
+      "decim": 1,
+      "dt": 0.005,
+      "t_start_s": 0.0,
+      "nt": 255,
+      "nx": 601,
+      "dx_m": null,
+      "gain": "none",
+      "flo": 3.0,
+      "fhi": 51.764705882352935,
+      "k": 134.89780061233907,
+      "bad_traces": []
+    },
+    "dl_vs_BP": {
+      "mean_abs_local_similarity": 0.2636540446849533,
+      "p99_abs_local_similarity": 0.6284643040644943,
+      "global_correlation_signal_noise": 0.23433254141142262,
+      "energy_ratio_removed": 0.6829407396445715
+    },
+    "den_vs_BP": {
+      "mean_abs_local_similarity": 0.25156192245811665,
+      "p99_abs_local_similarity": 0.598905121830414,
+      "global_correlation_signal_noise": 0.2501893368853308,
+      "energy_ratio_removed": 0.7579336536851955
+    }
+  },
+  "f3_marine3d_inline250_crossB": {
+    "mode": "B_model_from_inline400",
+    "section": {
+      "kind": "inline",
+      "key": 250,
+      "label": "inline250",
+      "geometry": "3d",
+      "il_xl_bytes": [
+        188,
+        192
+      ],
+      "n_traces": 901,
+      "first_trace": 135150,
+      "last_trace": 136050,
+      "decim": 1,
+      "dt": 0.005,
+      "t_start_s": 0.0,
+      "nt": 255,
+      "nx": 901,
+      "dx_m": null,
+      "gain": "none",
+      "flo": 3.0,
+      "fhi": 52.70588235294117,
+      "k": 111.38859111071437,
+      "bad_traces": []
+    },
+    "dl_vs_BP": {
+      "mean_abs_local_similarity": 0.23308976415258903,
+      "p99_abs_local_similarity": 0.5860974050046119,
+      "global_correlation_signal_noise": 0.22763070828562076,
+      "energy_ratio_removed": 0.7585000165731454
+    },
+    "den_vs_BP": {
+      "mean_abs_local_similarity": 0.23437503734740853,
+      "p99_abs_local_similarity": 0.6509084884828743,
+      "global_correlation_signal_noise": 0.2296730248874555,
+      "energy_ratio_removed": 0.795105530387464
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "file": "Forge3d_5Dfloatstack_01312018.sgy",
+  "size_GB": 0.58819884,
+  "il_byte": 189,
+  "xl_byte": 193,
+  "segyio_geometry": "regular cube",
+  "format_code": 1,
+  "format_name": "IBM float32",
+  "n_traces": 36210,
+  "n_samples": 4001,
+  "dt_ms": 1.0,
+  "first_sample_ms": 0.0,
+  "last_sample_ms": 4000.0,
+  "record_length_s": 4.0,
+  "binary_header_interval_us": 1000,
+  "binary_header_samples": 4001,
+  "n_inlines": 170,
+  "n_crosslines": 213,
+  "inline_range": [
+    1,
+    170
+  ],
+  "crossline_range": [
+    1,
+    213
+  ],
+  "n_offsets": 1,
+  "sorting": "2",
+  "reader_max_abs_diff": 0.0,
+  "amplitude_sample_stats": {
+    "min": -3.0836143493652344,
+    "max": 3.3287038803100586,
+    "std": 0.5200011104536414,
+    "finite": true
+  },
+  "checks": {
+    "floating-point encoding (IEEE=5 or IBM=1)": true,
+    "IEEE float32 as the file name says": false,
+    "sample interval 0.25-8 ms (time, not metres)": true,
+    "record length < 20 s": true,
+    "textual header does not describe depth only": true,
+    "file is not a depth volume (name)": true,
+    "both readers agree on samples": true,
+    "both readers agree on trace/sample count": true,
+    "regular inline/crossline grid found": true,
+    "finite amplitudes": true
+  },
+  "textual_header": "C01 Client: University of Utah Dataset: Forge3D_5Dfloatstack_01312018.sgy\nC02 Project: Forge 3D  stack and floating datum with 5D Trace Interpolation\nC03 Area:   Beaver Co., UT\nC04 Date of file: January 31, 2018\nC05 Media ID: 01312018-1  Media Format: SEG-Y, IBM 32-bit float, 4sec, 1ms\nC06 Recorded By: Paragon Geophysical (2017)\nC07 Source Type: Vib, 4 swps, Linear sweep 4-84hz, 12s sweep\nC08\nC09 Source Interval: 50 meters          Source Line Interval: 375.55 m\nC10 Receiver Interval: 50 meters        Receiver Line Interval: 200 m\nC11 Sample Interval: 1ms  Record Length: 4s   Data Samples/Trace: 4000\nC12 Datum: 1800 m ASL                      Replacement Vel: 2500 m/s\nC13\nC14              Key Header Word Byte Locations:\nC15     Description             Byte Loc.             Format\nC16 Inline                      9-12                  4i\nC17 Xline                       13-16                 4i\nC18 CDP-X                       81-84                 4i\nC19 CDP-Y                       85-89                 4i\nC20 CDP_elev                    41-44                 4i\nC21 FNL_stat                    103-106               4i\nC22\nC23 Processing: geometry extract, gain recovery, trace\nC24 equalization, min phase filter, surface consistent spiking\nC25 deconvolution, refraction statics, velocity analysis,\nC26 residual statics, external model trim statics, top mute,\nC27 5D Interpolation, velocity analysis, CDP Stack (floating datum),\nC28 time variant scaling, output to SEG-Y (4sec, 1ms).\nC29\nC30\nC31 Bin Definition: NAD 83, UTM 12N (meters)\nC32     Coord:\nC33     Inline   Xline      CDP       X-Coord         Y-Coord\nC34     1        1     (SW) 1         332800.50       4260778.00\nC35     1        213   (SE) 213       338099.69       4360685.50\nC36     170      1     (NW) 35998     332874.25       4265002.50\nC37     170      213   (NE) 36210     338173.44       4264910.00\nC38\nC39     Bin Azimuth: 1 degrees     Bin Definition: 25 m by 25 m\nC40 Processed by STAR Geophysics, INC.   Oklahoma City, OK USA  Jan 2018"
+}

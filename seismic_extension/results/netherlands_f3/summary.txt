@@ -1,0 +1,5 @@
+f3_marine3d_inline400                    A_self_trained         | meanLS dl 0.2532 fk 0.2671 | corr +0.225 | E_removed dl 0.429 fk 0.545
+f3_marine3d_xline750                     A_self_trained         | meanLS dl 0.2136 fk 0.2550 | corr +0.155 | E_removed dl 0.259 fk 0.380
+f3_marine3d_inline250                    A_self_trained         | meanLS dl 0.3310 fk 0.2984 | corr +0.298 | E_removed dl 0.257 fk 0.336
+f3_marine3d_xline750_crossB              B_model_from_inline400 | meanLS dl 0.2637 fk 0.2516 | corr +0.234 | E_removed dl 0.683 fk 0.758
+f3_marine3d_inline250_crossB             B_model_from_inline400 | meanLS dl 0.2331 fk 0.2344 | corr +0.228 | E_removed dl 0.759 fk 0.795

@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "traces",
+    "key": 1200,
+    "label": "tr1200-2159",
+    "geometry": "traces",
+    "n_traces": 960,
+    "first_trace": 1200,
+    "last_trace": 2159,
+    "decim": 25,
+    "dt": 0.002,
+    "t_start_s": 0.0,
+    "nt": 125,
+    "nx": 960,
+    "dx_m": null,
+    "gain": "none",
+    "flo": 3.0,
+    "fhi": 200.0,
+    "k": 0.9983113031590349,
+    "bad_traces": []
+  },
+  {
+    "kind": "traces",
+    "key": 600,
+    "label": "tr600-1559",
+    "geometry": "traces",
+    "n_traces": 960,
+    "first_trace": 600,
+    "last_trace": 1559,
+    "decim": 25,
+    "dt": 0.002,
+    "t_start_s": 0.0,
+    "nt": 125,
+    "nx": 960,
+    "dx_m": null,
+    "gain": "none",
+    "flo": 3.0,
+    "fhi": 200.0,
+    "k": 1.030112130270769,
+    "bad_traces": []
+  }
+]

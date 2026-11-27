@@ -1,0 +1,22 @@
+{
+  "notebook": "DLDAS_USGS_2D_marine.ipynb",
+  "notebook_sha256": "38370fb79f0902d392fabf6e9794a44c81394cb7a5ad9c71b4f43ffd75654a16",
+  "changes": [
+    "Local dataset/output paths",
+    "Reuse installed TensorFlow 2.18.1 and tf_keras 2.18",
+    "Enable XLA compilation of unchanged network and optimizer graph",
+    "Noninteractive display; plots are still written by original routines"
+  ],
+  "parameter_changes": {
+    "search_roots": [
+      null,
+      [
+        "/userhome/btech/k.aryan/ML-Research/Seismic_Run/data/usgs"
+      ]
+    ],
+    "root": [
+      null,
+      "/userhome/btech/k.aryan/ML-Research/Seismic_Run/provided_runs/usgs"
+    ]
+  }
+}

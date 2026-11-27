@@ -1,0 +1,50 @@
+{
+  "arrays": [
+    {
+      "file": "usgs_marine2d_tr1200-2159.npz",
+      "shape": [
+        125,
+        960
+      ],
+      "finite": true
+    },
+    {
+      "file": "usgs_marine2d_tr600-1559.npz",
+      "shape": [
+        125,
+        960
+      ],
+      "finite": true
+    },
+    {
+      "file": "usgs_marine2d_tr600-1559_crossB.npz",
+      "shape": [
+        125,
+        960
+      ],
+      "finite": true
+    }
+  ],
+  "segy_exports": [
+    {
+      "file": "usgs_marine2d_tr1200-2159_denoised.sgy",
+      "traces": 960,
+      "samples": 125
+    },
+    {
+      "file": "usgs_marine2d_tr1200-2159_input_BP.sgy",
+      "traces": 960,
+      "samples": 125
+    },
+    {
+      "file": "usgs_marine2d_tr600-1559_denoised.sgy",
+      "traces": 960,
+      "samples": 125
+    },
+    {
+      "file": "usgs_marine2d_tr600-1559_input_BP.sgy",
+      "traces": 960,
+      "samples": 125
+    }
+  ]
+}

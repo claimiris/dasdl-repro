@@ -1,0 +1,65 @@
+{
+  "arrays": [
+    {
+      "file": "marmousi2_mixed_0dB_erratic.npz",
+      "shape": [
+        1001,
+        960
+      ],
+      "finite": true
+    },
+    {
+      "file": "marmousi2_random_-5dB.npz",
+      "shape": [
+        1001,
+        960
+      ],
+      "finite": true
+    },
+    {
+      "file": "marmousi2_random_0dB.npz",
+      "shape": [
+        1001,
+        960
+      ],
+      "finite": true
+    }
+  ],
+  "segy_exports": [
+    {
+      "file": "marmousi2_clean.sgy",
+      "traces": 960,
+      "samples": 1001
+    },
+    {
+      "file": "marmousi2_mixed_0dB_erratic_denoised.sgy",
+      "traces": 960,
+      "samples": 1001
+    },
+    {
+      "file": "marmousi2_mixed_0dB_erratic_noisy.sgy",
+      "traces": 960,
+      "samples": 1001
+    },
+    {
+      "file": "marmousi2_random_-5dB_denoised.sgy",
+      "traces": 960,
+      "samples": 1001
+    },
+    {
+      "file": "marmousi2_random_-5dB_noisy.sgy",
+      "traces": 960,
+      "samples": 1001
+    },
+    {
+      "file": "marmousi2_random_0dB_denoised.sgy",
+      "traces": 960,
+      "samples": 1001
+    },
+    {
+      "file": "marmousi2_random_0dB_noisy.sgy",
+      "traces": 960,
+      "samples": 1001
+    }
+  ]
+}

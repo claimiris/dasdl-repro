@@ -1,0 +1,13 @@
+{
+  "shared_source_trace_counts": [
+    [
+      960,
+      360
+    ],
+    [
+      360,
+      960
+    ]
+  ],
+  "note": "Overlap audit does not alter the provided section choices or the cross-application experiment."
+}

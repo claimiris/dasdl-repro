@@ -1,0 +1,14 @@
+{
+  "published": true,
+  "published_state": "committed resumable checkpoint",
+  "section": "inline250",
+  "epochs_completed": 8,
+  "optimizer_resume_epoch": 8,
+  "training_routine": "Supplied train_dldas with unchanged F3 config and cached section",
+  "publication_guard": {
+    "main_active_section": "xline750",
+    "main_active_epoch": 41,
+    "target_did_not_exist": true
+  },
+  "note": "Original driver resumes the staged checkpoint; complete directory published atomically on NFS."
+}

@@ -1,0 +1,76 @@
+{
+  "arrays": [
+    {
+      "file": "poland_land2d_shot293.npz",
+      "shape": [
+        1501,
+        284
+      ],
+      "finite": true
+    },
+    {
+      "file": "poland_land2d_shot293_crossB.npz",
+      "shape": [
+        1501,
+        284
+      ],
+      "finite": true
+    },
+    {
+      "file": "poland_land2d_shot356.npz",
+      "shape": [
+        1501,
+        284
+      ],
+      "finite": true
+    },
+    {
+      "file": "poland_land2d_shot419.npz",
+      "shape": [
+        1501,
+        284
+      ],
+      "finite": true
+    },
+    {
+      "file": "poland_land2d_shot419_crossB.npz",
+      "shape": [
+        1501,
+        284
+      ],
+      "finite": true
+    }
+  ],
+  "segy_exports": [
+    {
+      "file": "poland_land2d_shot293_denoised.sgy",
+      "traces": 284,
+      "samples": 1501
+    },
+    {
+      "file": "poland_land2d_shot293_input_BP.sgy",
+      "traces": 284,
+      "samples": 1501
+    },
+    {
+      "file": "poland_land2d_shot356_denoised.sgy",
+      "traces": 284,
+      "samples": 1501
+    },
+    {
+      "file": "poland_land2d_shot356_input_BP.sgy",
+      "traces": 284,
+      "samples": 1501
+    },
+    {
+      "file": "poland_land2d_shot419_denoised.sgy",
+      "traces": 284,
+      "samples": 1501
+    },
+    {
+      "file": "poland_land2d_shot419_input_BP.sgy",
+      "traces": 284,
+      "samples": 1501
+    }
+  ]
+}

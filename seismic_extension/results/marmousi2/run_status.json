@@ -1,0 +1,12 @@
+{
+  "state": "complete",
+  "dataset": "marmousi",
+  "job_id": "6855",
+  "node": "gpu-A100-02",
+  "started_at": "2026-11-27T10:55:55.494936+00:00",
+  "tensorflow": "2.18.1",
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "finished_at": "2026-11-27T11:10:27.715461+00:00",
+  "arrays": 3,
+  "segy_exports": 7
+}

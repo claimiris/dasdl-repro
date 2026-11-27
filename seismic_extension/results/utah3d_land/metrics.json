@@ -1,0 +1,477 @@
+{
+  "forge_land3d_inline85": {
+    "mode": "A_self_trained",
+    "section": {
+      "kind": "inline",
+      "key": 85,
+      "label": "inline85",
+      "geometry": "3d",
+      "il_xl_bytes": [
+        188,
+        192
+      ],
+      "n_traces": 213,
+      "first_trace": 17892,
+      "last_trace": 18104,
+      "decim": 2,
+      "dt": 0.002,
+      "t_start_s": 0.0,
+      "nt": 2000,
+      "nx": 213,
+      "dx_m": 25.004999500099974,
+      "gain": "none",
+      "flo": 3.0,
+      "fhi": 102.0,
+      "k": 36.354963205784934,
+      "bad_traces": [
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212
+      ]
+    },
+    "epochs": 16,
+    "best_epoch": 11,
+    "best_loss": 23.486961364746094,
+    "fit_seconds": 47.24576663970947,
+    "final_output": "DLDAS network only",
+    "dl_vs_BP": {
+      "mean_abs_local_similarity": 0.0322004683547395,
+      "p99_abs_local_similarity": 0.11916200082102751,
+      "global_correlation_signal_noise": 0.003428982580445065,
+      "energy_ratio_removed": 0.9999848118874547
+    },
+    "den_vs_BP": {
+      "mean_abs_local_similarity": 0.03174416183270079,
+      "p99_abs_local_similarity": 0.12013971476441566,
+      "global_correlation_signal_noise": 0.003142610903657723,
+      "energy_ratio_removed": 0.9999866442303962
+    },
+    "BPMF_vs_BP": {
+      "mean_abs_local_similarity": 0.4121366618642936,
+      "p99_abs_local_similarity": 0.6387887891284901,
+      "global_correlation_signal_noise": 0.41074065791021885,
+      "energy_ratio_removed": 0.04419441511991969
+    }
+  },
+  "forge_land3d_xline107": {
+    "mode": "A_self_trained",
+    "section": {
+      "kind": "xline",
+      "key": 107,
+      "label": "xline107",
+      "geometry": "3d",
+      "il_xl_bytes": [
+        188,
+        192
+      ],
+      "n_traces": 170,
+      "first_trace": 106,
+      "last_trace": 36103,
+      "decim": 2,
+      "dt": 0.002,
+      "t_start_s": 0.0,
+      "nt": 2000,
+      "nx": 170,
+      "dx_m": 25.003871700198793,
+      "gain": "none",
+      "flo": 3.0,
+      "fhi": 102.0,
+      "k": 32.10759881928694,
+      "bad_traces": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169
+      ]
+    },
+    "epochs": 21,
+    "best_epoch": 16,
+    "best_loss": 22.05691146850586,
+    "fit_seconds": 54.32288384437561,
+    "final_output": "DLDAS network only",
+    "dl_vs_BP": {
+      "mean_abs_local_similarity": 0.03637360446819343,
+      "p99_abs_local_similarity": 0.12875409283063485,
+      "global_correlation_signal_noise": 0.003476308520163882,
+      "energy_ratio_removed": 0.9999366678345406
+    },
+    "den_vs_BP": {
+      "mean_abs_local_similarity": 0.036352661666048995,
+      "p99_abs_local_similarity": 0.1292517411370812,
+      "global_correlation_signal_noise": 0.003383535009192439,
+      "energy_ratio_removed": 0.9999392440846523
+    },
+    "BPMF_vs_BP": {
+      "mean_abs_local_similarity": 0.4215313273216631,
+      "p99_abs_local_similarity": 0.6513736233522917,
+      "global_correlation_signal_noise": 0.38527595116923186,
+      "energy_ratio_removed": 0.04192297290629259
+    }
+  },
+  "forge_land3d_inline43": {
+    "mode": "A_self_trained",
+    "section": {
+      "kind": "inline",
+      "key": 43,
+      "label": "inline43",
+      "geometry": "3d",
+      "il_xl_bytes": [
+        188,
+        192
+      ],
+      "n_traces": 213,
+      "first_trace": 8946,
+      "last_trace": 9158,
+      "decim": 2,
+      "dt": 0.002,
+      "t_start_s": 0.0,
+      "nt": 2000,
+      "nx": 213,
+      "dx_m": 25.004999500099974,
+      "gain": "none",
+      "flo": 3.0,
+      "fhi": 102.3,
+      "k": 35.60875104181039,
+      "bad_traces": [
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212
+      ]
+    },
+    "epochs": 46,
+    "best_epoch": 41,
+    "best_loss": 22.024023056030273,
+    "fit_seconds": 116.27705216407776,
+    "final_output": "DLDAS network only",
+    "dl_vs_BP": {
+      "mean_abs_local_similarity": 0.1283328225910517,
+      "p99_abs_local_similarity": 0.4595121638205277,
+      "global_correlation_signal_noise": 0.18467995446204466,
+      "energy_ratio_removed": 0.9583226795041301
+    },
+    "den_vs_BP": {
+      "mean_abs_local_similarity": 0.12995299109978145,
+      "p99_abs_local_similarity": 0.46051963448012473,
+      "global_correlation_signal_noise": 0.1847617619556526,
+      "energy_ratio_removed": 0.9583697829318334
+    },
+    "BPMF_vs_BP": {
+      "mean_abs_local_similarity": 0.3718194636079385,
+      "p99_abs_local_similarity": 0.6238070935152749,
+      "global_correlation_signal_noise": 0.3776255725442168,
+      "energy_ratio_removed": 0.03610720926768717
+    }
+  },
+  "forge_land3d_xline160": {
+    "mode": "A_self_trained",
+    "section": {
+      "kind": "xline",
+      "key": 160,
+      "label": "xline160",
+      "geometry": "3d",
+      "il_xl_bytes": [
+        188,
+        192
+      ],
+      "n_traces": 170,
+      "first_trace": 159,
+      "last_trace": 36156,
+      "decim": 2,
+      "dt": 0.002,
+      "t_start_s": 0.0,
+      "nt": 2000,
+      "nx": 170,
+      "dx_m": 25.003871700198793,
+      "gain": "none",
+      "flo": 3.0,
+      "fhi": 101.39999999999999,
+      "k": 35.681824245969565,
+      "bad_traces": [
+        0,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169
+      ]
+    },
+    "epochs": 100,
+    "best_epoch": 100,
+    "best_loss": 23.148839950561523,
+    "fit_seconds": 211.80180406570435,
+    "final_output": "DLDAS network only",
+    "dl_vs_BP": {
+      "mean_abs_local_similarity": 0.3225571716213297,
+      "p99_abs_local_similarity": 0.6534437161881046,
+      "global_correlation_signal_noise": 0.32843985481615384,
+      "energy_ratio_removed": 0.8368814831763423
+    },
+    "den_vs_BP": {
+      "mean_abs_local_similarity": 0.31574612159518445,
+      "p99_abs_local_similarity": 0.6500874852169165,
+      "global_correlation_signal_noise": 0.327457829753756,
+      "energy_ratio_removed": 0.8410599771053424
+    },
+    "BPMF_vs_BP": {
+      "mean_abs_local_similarity": 0.40906704844508496,
+      "p99_abs_local_similarity": 0.6281299909549132,
+      "global_correlation_signal_noise": 0.3893737064847427,
+      "energy_ratio_removed": 0.026960390524931224
+    }
+  },
+  "forge_land3d_xline107_crossB": {
+    "mode": "B_model_from_inline85",
+    "section": {
+      "kind": "xline",
+      "key": 107,
+      "label": "xline107",
+      "geometry": "3d",
+      "il_xl_bytes": [
+        188,
+        192
+      ],
+      "n_traces": 170,
+      "first_trace": 106,
+      "last_trace": 36103,
+      "decim": 2,
+      "dt": 0.002,
+      "t_start_s": 0.0,
+      "nt": 2000,
+      "nx": 170,
+      "dx_m": 25.003871700198793,
+      "gain": "none",
+      "flo": 3.0,
+      "fhi": 102.0,
+      "k": 32.10759881928694,
+      "bad_traces": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169
+      ]
+    },
+    "dl_vs_BP": {
+      "mean_abs_local_similarity": 0.032360486529492534,
+      "p99_abs_local_similarity": 0.10977720765107271,
+      "global_correlation_signal_noise": -0.0017127560322936456,
+      "energy_ratio_removed": 1.000002926036295
+    },
+    "den_vs_BP": {
+      "mean_abs_local_similarity": 0.031591949478061314,
+      "p99_abs_local_similarity": 0.1096173428220105,
+      "global_correlation_signal_noise": -0.0017709673478684687,
+      "energy_ratio_removed": 1.0000030883588171
+    }
+  },
+  "forge_land3d_inline43_crossB": {
+    "mode": "B_model_from_inline85",
+    "section": {
+      "kind": "inline",
+      "key": 43,
+      "label": "inline43",
+      "geometry": "3d",
+      "il_xl_bytes": [
+        188,
+        192
+      ],
+      "n_traces": 213,
+      "first_trace": 8946,
+      "last_trace": 9158,
+      "decim": 2,
+      "dt": 0.002,
+      "t_start_s": 0.0,
+      "nt": 2000,
+      "nx": 213,
+      "dx_m": 25.004999500099974,
+      "gain": "none",
+      "flo": 3.0,
+      "fhi": 102.3,
+      "k": 35.60875104181039,
+      "bad_traces": [
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212
+      ]
+    },
+    "dl_vs_BP": {
+      "mean_abs_local_similarity": 0.029453985559537352,
+      "p99_abs_local_similarity": 0.12001700840591728,
+      "global_correlation_signal_noise": -0.0025836659613581534,
+      "energy_ratio_removed": 1.0000062281097382
+    },
+    "den_vs_BP": {
+      "mean_abs_local_similarity": 0.0290940170658909,
+      "p99_abs_local_similarity": 0.11473617082457047,
+      "global_correlation_signal_noise": -0.0022302915693470796,
+      "energy_ratio_removed": 1.000004807783361
+    }
+  },
+  "forge_land3d_xline160_crossB": {
+    "mode": "B_model_from_inline85",
+    "section": {
+      "kind": "xline",
+      "key": 160,
+      "label": "xline160",
+      "geometry": "3d",
+      "il_xl_bytes": [
+        188,
+        192
+      ],
+      "n_traces": 170,
+      "first_trace": 159,
+      "last_trace": 36156,
+      "decim": 2,
+      "dt": 0.002,
+      "t_start_s": 0.0,
+      "nt": 2000,
+      "nx": 170,
+      "dx_m": 25.003871700198793,
+      "gain": "none",
+      "flo": 3.0,
+      "fhi": 101.39999999999999,
+      "k": 35.681824245969565,
+      "bad_traces": [
+        0,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169
+      ]
+    },
+    "dl_vs_BP": {
+      "mean_abs_local_similarity": 0.026001489882008524,
+      "p99_abs_local_similarity": 0.09154742549088969,
+      "global_correlation_signal_noise": -0.0011002297107963021,
+      "energy_ratio_removed": 1.0000008626270196
+    },
+    "den_vs_BP": {
+      "mean_abs_local_similarity": 0.025591218858131443,
+      "p99_abs_local_similarity": 0.08874947038950637,
+      "global_correlation_signal_noise": -0.0008708612481816355,
+      "energy_ratio_removed": 1.000000207480484
+    }
+  }
+}

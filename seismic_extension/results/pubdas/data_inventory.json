@@ -1,0 +1,102 @@
+[
+  {
+    "file": "FORESEE_UTC_20190405_000804.hdf5",
+    "bytes": 321152048,
+    "shape": [
+      2137,
+      75000
+    ],
+    "median_timestamp_step": 0.007999897003173828,
+    "fs_from_timestamps_hz": 125.00160934612863
+  },
+  {
+    "file": "FORESEE_UTC_20190406_000135.hdf5",
+    "bytes": 321152048,
+    "shape": [
+      2137,
+      75000
+    ],
+    "median_timestamp_step": 0.007999897003173828,
+    "fs_from_timestamps_hz": 125.00160934612863
+  },
+  {
+    "file": "FORESEE_UTC_20190407_000135.hdf5",
+    "bytes": 321152048,
+    "shape": [
+      2137,
+      75000
+    ],
+    "median_timestamp_step": 0.007999897003173828,
+    "fs_from_timestamps_hz": 125.00160934612863
+  },
+  {
+    "file": "FORESEE_UTC_20190408_000135.hdf5",
+    "bytes": 321152048,
+    "shape": [
+      2137,
+      75000
+    ],
+    "median_timestamp_step": 0.007999897003173828,
+    "fs_from_timestamps_hz": 125.00160934612863
+  },
+  {
+    "file": "FORESEE_UTC_20190409_000135.hdf5",
+    "bytes": 321152048,
+    "shape": [
+      2137,
+      75000
+    ],
+    "median_timestamp_step": 0.007999897003173828,
+    "fs_from_timestamps_hz": 125.00160934612863
+  },
+  {
+    "file": "FORESEE_UTC_20190410_000135.hdf5",
+    "bytes": 321152048,
+    "shape": [
+      2137,
+      75000
+    ],
+    "median_timestamp_step": 0.007999897003173828,
+    "fs_from_timestamps_hz": 125.00160934612863
+  },
+  {
+    "file": "FORESEE_UTC_20190411_000135.hdf5",
+    "bytes": 321152048,
+    "shape": [
+      2137,
+      75000
+    ],
+    "median_timestamp_step": 0.007999897003173828,
+    "fs_from_timestamps_hz": 125.00160934612863
+  },
+  {
+    "file": "FORESEE_UTC_20190412_000135.hdf5",
+    "bytes": 321152048,
+    "shape": [
+      2137,
+      75000
+    ],
+    "median_timestamp_step": 0.007999897003173828,
+    "fs_from_timestamps_hz": 125.00160934612863
+  },
+  {
+    "file": "FORESEE_UTC_20190413_000735.hdf5",
+    "bytes": 321152048,
+    "shape": [
+      2137,
+      75000
+    ],
+    "median_timestamp_step": 0.007999897003173828,
+    "fs_from_timestamps_hz": 125.00160934612863
+  },
+  {
+    "file": "FORESEE_UTC_20190414_000735.hdf5",
+    "bytes": 321152048,
+    "shape": [
+      2137,
+      75000
+    ],
+    "median_timestamp_step": 0.007999897003173828,
+    "fs_from_timestamps_hz": 125.00160934612863
+  }
+]

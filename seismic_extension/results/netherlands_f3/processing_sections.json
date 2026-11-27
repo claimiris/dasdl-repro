@@ -1,0 +1,74 @@
+[
+  {
+    "kind": "inline",
+    "key": 400,
+    "label": "inline400",
+    "geometry": "3d",
+    "il_xl_bytes": [
+      188,
+      192
+    ],
+    "n_traces": 901,
+    "first_trace": 270300,
+    "last_trace": 271200,
+    "decim": 1,
+    "dt": 0.005,
+    "t_start_s": 0.0,
+    "nt": 255,
+    "nx": 901,
+    "dx_m": null,
+    "gain": "none",
+    "flo": 3.0,
+    "fhi": 47.99999999999999,
+    "k": 124.96439573527691,
+    "bad_traces": []
+  },
+  {
+    "kind": "xline",
+    "key": 750,
+    "label": "xline750",
+    "geometry": "3d",
+    "il_xl_bytes": [
+      188,
+      192
+    ],
+    "n_traces": 601,
+    "first_trace": 450,
+    "last_trace": 541050,
+    "decim": 1,
+    "dt": 0.005,
+    "t_start_s": 0.0,
+    "nt": 255,
+    "nx": 601,
+    "dx_m": null,
+    "gain": "none",
+    "flo": 3.0,
+    "fhi": 51.764705882352935,
+    "k": 134.89780061233907,
+    "bad_traces": []
+  },
+  {
+    "kind": "inline",
+    "key": 250,
+    "label": "inline250",
+    "geometry": "3d",
+    "il_xl_bytes": [
+      188,
+      192
+    ],
+    "n_traces": 901,
+    "first_trace": 135150,
+    "last_trace": 136050,
+    "decim": 1,
+    "dt": 0.005,
+    "t_start_s": 0.0,
+    "nt": 255,
+    "nx": 901,
+    "dx_m": null,
+    "gain": "none",
+    "flo": 3.0,
+    "fhi": 52.70588235294117,
+    "k": 111.38859111071437,
+    "bad_traces": []
+  }
+]

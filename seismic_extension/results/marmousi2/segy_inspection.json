@@ -1,0 +1,96 @@
+{
+  "path": "/userhome/btech/k.aryan/ML-Research/Seismic_Run/data/marmousi/SYNTHETIC_time.segy",
+  "size_GB": 0.011551524,
+  "n_traces": 2721,
+  "n_samples": 1001,
+  "dt_s": 0.004,
+  "record_length_s": 4.0,
+  "format": 1,
+  "format_name": "IBM float32",
+  "endian": "big",
+  "extended_text_headers": 0,
+  "fields": {
+    "FieldRecord": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "TraceNumber": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "CDP": {
+      "min": 1000,
+      "max": 2721000,
+      "n_unique": 2721
+    },
+    "offset": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "TraceIdentificationCode": {
+      "min": 1,
+      "max": 1,
+      "n_unique": 1
+    },
+    "SourceX": {
+      "min": 0,
+      "max": 17000000,
+      "n_unique": 2721
+    },
+    "GroupX": {
+      "min": 0,
+      "max": 17000000,
+      "n_unique": 2721
+    },
+    "CDP_X": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "CDP_Y": {
+      "min": 1,
+      "max": 2721,
+      "n_unique": 2721
+    },
+    "INLINE_3D": {
+      "min": 1,
+      "max": 2721,
+      "n_unique": 2721
+    },
+    "CROSSLINE_3D": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "ShotPoint": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "SourceGroupScalar": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "TRACE_SAMPLE_COUNT": {
+      "min": 1001,
+      "max": 1001,
+      "n_unique": 1
+    },
+    "TRACE_SAMPLE_INTERVAL": {
+      "min": 4000,
+      "max": 4000,
+      "n_unique": 1
+    }
+  },
+  "geometry": "traces",
+  "textual_header": "C01   Created by garym the Wed Jun 29 19:27:12 2005\nC02   File: SYNTH_FINAL_wavelet_ghost.time.output\nC03   Project: Marmousi2\nC04\nC05   MARMOUSI2 VERTICAL SYNTHETIC (in time)\nC06   sampling 6.25m x 4ms (every CDP with a 4ms time step)\nC07\nC08   Time: 0 - 4.0 seconds\nC09   X (multiplied by 1000): 0 - 17000m, offset 73\nC10   CDP (multiplied by 1000): 1 - 2721, offset 21\nC11   Shot (multiplied by 1000): 1 - 681, offset 17\nC12\nC13   X, CDP, and Shot numbers have been  multiplied by 1000\nC14   so that they are not rounded by the SEGY format.\nC15\nC16\nC17\nC18\nC19\nC20\nC21\nC22\nC23\nC24\nC25\nC26\nC27\nC28\nC29\nC30\nC31\nC32\nC33\nC34\nC35\nC36\nC37\nC38\nC39\nC40",
+  "independent_reader_check": {
+    "passed": true,
+    "reader": "segyio",
+    "max_abs_difference": 0.0
+  }
+}

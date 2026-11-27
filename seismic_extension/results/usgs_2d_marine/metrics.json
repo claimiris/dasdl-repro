@@ -1,0 +1,129 @@
+{
+  "usgs_marine2d_tr1200-2159": {
+    "mode": "A_self_trained",
+    "section": {
+      "kind": "traces",
+      "key": 1200,
+      "label": "tr1200-2159",
+      "geometry": "traces",
+      "n_traces": 960,
+      "first_trace": 1200,
+      "last_trace": 2159,
+      "decim": 25,
+      "dt": 0.002,
+      "t_start_s": 0.0,
+      "nt": 125,
+      "nx": 960,
+      "dx_m": null,
+      "gain": "none",
+      "flo": 3.0,
+      "fhi": 200.0,
+      "k": 0.9983113031590349,
+      "bad_traces": []
+    },
+    "epochs": 48,
+    "best_epoch": 43,
+    "best_loss": 5.408406734466553,
+    "fit_seconds": 593.2612946033478,
+    "final_output": "DLDAS network only",
+    "dl_vs_BP": {
+      "mean_abs_local_similarity": 0.10077792105107322,
+      "p99_abs_local_similarity": 0.4198510553235484,
+      "global_correlation_signal_noise": -0.008006973482200419,
+      "energy_ratio_removed": 0.19867425747462922
+    },
+    "den_vs_BP": {
+      "mean_abs_local_similarity": 0.16248178062208432,
+      "p99_abs_local_similarity": 0.5358295275874341,
+      "global_correlation_signal_noise": 0.06354300280322643,
+      "energy_ratio_removed": 0.7754864008336526
+    },
+    "BPMF_vs_BP": {
+      "mean_abs_local_similarity": 0.1295815723799043,
+      "p99_abs_local_similarity": 0.4167776809185287,
+      "global_correlation_signal_noise": -0.007382925244934447,
+      "energy_ratio_removed": 0.2556415934314369
+    }
+  },
+  "usgs_marine2d_tr600-1559": {
+    "mode": "A_self_trained",
+    "section": {
+      "kind": "traces",
+      "key": 600,
+      "label": "tr600-1559",
+      "geometry": "traces",
+      "n_traces": 960,
+      "first_trace": 600,
+      "last_trace": 1559,
+      "decim": 25,
+      "dt": 0.002,
+      "t_start_s": 0.0,
+      "nt": 125,
+      "nx": 960,
+      "dx_m": null,
+      "gain": "none",
+      "flo": 3.0,
+      "fhi": 200.0,
+      "k": 1.030112130270769,
+      "bad_traces": []
+    },
+    "epochs": 44,
+    "best_epoch": 39,
+    "best_loss": 5.690353870391846,
+    "fit_seconds": 689.8999524116516,
+    "final_output": "DLDAS network only",
+    "dl_vs_BP": {
+      "mean_abs_local_similarity": 0.0855586809173056,
+      "p99_abs_local_similarity": 0.28156976274907675,
+      "global_correlation_signal_noise": -0.05313866501701723,
+      "energy_ratio_removed": 0.1632282532381821
+    },
+    "den_vs_BP": {
+      "mean_abs_local_similarity": 0.19611240294850454,
+      "p99_abs_local_similarity": 0.5915088179936882,
+      "global_correlation_signal_noise": 0.029827590384720628,
+      "energy_ratio_removed": 0.7949727795331533
+    },
+    "BPMF_vs_BP": {
+      "mean_abs_local_similarity": 0.1226862263287541,
+      "p99_abs_local_similarity": 0.4159448058708118,
+      "global_correlation_signal_noise": -0.032009852956458716,
+      "energy_ratio_removed": 0.2706498488208449
+    }
+  },
+  "usgs_marine2d_tr600-1559_crossB": {
+    "mode": "B_model_from_tr1200-2159",
+    "section": {
+      "kind": "traces",
+      "key": 600,
+      "label": "tr600-1559",
+      "geometry": "traces",
+      "n_traces": 960,
+      "first_trace": 600,
+      "last_trace": 1559,
+      "decim": 25,
+      "dt": 0.002,
+      "t_start_s": 0.0,
+      "nt": 125,
+      "nx": 960,
+      "dx_m": null,
+      "gain": "none",
+      "flo": 3.0,
+      "fhi": 200.0,
+      "k": 1.030112130270769,
+      "bad_traces": []
+    },
+    "dl_vs_BP": {
+      "mean_abs_local_similarity": 0.19180547676410944,
+      "p99_abs_local_similarity": 0.6725886351782079,
+      "global_correlation_signal_noise": 0.07510487597895868,
+      "energy_ratio_removed": 0.39672176105922846
+    },
+    "den_vs_BP": {
+      "mean_abs_local_similarity": 0.16844364315101035,
+      "p99_abs_local_similarity": 0.6373726069844253,
+      "global_correlation_signal_noise": 0.06759206479385602,
+      "energy_ratio_removed": 0.8443253419334245
+    }
+  }
+}

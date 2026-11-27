@@ -1,0 +1,17 @@
+[
+  {
+    "kind": "traces",
+    "key": 880,
+    "label": "tr880-1839",
+    "geometry": "traces",
+    "n_traces": 960,
+    "first_trace": 880,
+    "last_trace": 1839,
+    "decim": 1,
+    "dt": 0.004,
+    "t_start_s": 0.0,
+    "nt": 1001,
+    "nx": 960,
+    "dx_m": 6250.0
+  }
+]
