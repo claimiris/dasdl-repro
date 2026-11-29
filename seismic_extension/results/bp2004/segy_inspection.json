@@ -1,0 +1,92 @@
+{
+  "path": "/tmp/dldas_scratch/bp2004/shots0601_0800.segy",
+  "size_GB": 1.9802124,
+  "n_traces": 240200,
+  "n_samples": 2001,
+  "dt_s": 0.006,
+  "record_length_s": 12.0,
+  "format": 1,
+  "format_name": "IBM float32",
+  "endian": "big",
+  "extended_text_headers": 0,
+  "fields": {
+    "FieldRecord": {
+      "min": 601,
+      "max": 800,
+      "n_unique": 200
+    },
+    "TraceNumber": {
+      "min": 1,
+      "max": 1201,
+      "n_unique": 1201
+    },
+    "CDP": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "offset": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "TraceIdentificationCode": {
+      "min": 1,
+      "max": 1,
+      "n_unique": 1
+    },
+    "SourceX": {
+      "min": 300500,
+      "max": 400000,
+      "n_unique": 200
+    },
+    "GroupX": {
+      "min": 150500,
+      "max": 400000,
+      "n_unique": 1997
+    },
+    "CDP_X": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "CDP_Y": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "INLINE_3D": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "CROSSLINE_3D": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "ShotPoint": {
+      "min": 0,
+      "max": 0,
+      "n_unique": 1
+    },
+    "SourceGroupScalar": {
+      "min": -10,
+      "max": -10,
+      "n_unique": 1
+    },
+    "TRACE_SAMPLE_COUNT": {
+      "min": 2001,
+      "max": 2001,
+      "n_unique": 1
+    },
+    "TRACE_SAMPLE_INTERVAL": {
+      "min": 6000,
+      "max": 6000,
+      "n_unique": 1
+    }
+  },
+  "geometry": "traces",
+  "textual_header": "C 1  shots0601_0800.segy\nC 2  Input data: shoth 601 to 800\nC 3  axis   t     x    shot\nC 4  size   2001  1201 200\nC 5  origin 0     0    601\nC 6  delta  0.006 12.5 1\nC 7  unit   sec   m    number\nC 8  First trace(1) of each shot is max offset (x = xshot - 15km)\nC 9  Last trace(1201) of each shot is zero offset (x = xshot - 0)\nC 10 Shot interval is 50m \u00a6 XYScaler=-10 \u00a6 ElevScaler=-10\nC 11\nC 12 BP 2004 Velocity Benchmark\nC 13\nC 14 Read full disclaimer provided with the data.\nC 15\nC 16 You accept the material as is and assume all responsability\nC 17 for the results or use of the material. Any use which you\nC 18 make of the materials is at your own risks.\nC 19\nC 20 BP provides no warranties to you, expressed, implied or statutory,\nC 21 including any implied warranties of fitness for a particular purpose.\nC 22\nC 23 You agree that if you share any or all of this data with any other\nC 24 person or organization, you will also include all of the associated\nC 25 documentation originally included with the data and provided to you.\nC 26\nC 27 In no event will BP be liable for any damages, including direct,\nC 28 indirect, special, incidental or consequential damages arising out\nC 29 of anyone's use of or inability to use these materials, or any copies\nC 30 prepared from these materials, even if BP has been advised as to the\nC 31 possibility of such damages.\nC 32\nC 33 If you use this data in a publication or presentation, you must reference\nC 34 that it was provided courtesy of BP, and acknowledge BP and Frederic\nC 35 Billette.\nC 36\nC 37 Contact\nC 38 Frederic Billette\nC 39 BP America\nC 40 billetfj@bp.com",
+  "metadata_files": []
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "kind": "shot",
+    "key": 701,
+    "label": "shot701",
+    "geometry": "shot",
+    "n_traces": 960,
+    "first_trace": 120220,
+    "last_trace": 121179,
+    "decim": 1,
+    "dt": 0.006,
+    "t_start_s": 0.0,
+    "nt": 2000,
+    "nx": 960,
+    "dx_m": 12.5
+  }
+]

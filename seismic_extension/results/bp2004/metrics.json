@@ -1,0 +1,196 @@
+{
+  "clean_reference_check": {
+    "finite": true,
+    "shape": [
+      2000,
+      960
+    ],
+    "rms": 0.003285948416805364,
+    "max_abs": 0.281124472618103,
+    "zero_trace_fraction": 0.0,
+    "mean_adjacent_trace_corr": 0.5206915409358194,
+    "median_adjacent_trace_corr": 0.507123507002047,
+    "band_minus20dB_Hz": [
+      5.6000000000000005,
+      66.66666666666667
+    ],
+    "energy_fraction_above_0p9_nyquist": 0.0027054535925494154,
+    "looks_clean": true
+  },
+  "bp2004_random_0dB": {
+    "mode": "A_self_trained",
+    "case": {
+      "name": "random_0dB",
+      "random_snr_db": 0.0
+    },
+    "section": {
+      "kind": "shot",
+      "key": 701,
+      "label": "shot701",
+      "geometry": "shot",
+      "n_traces": 960,
+      "first_trace": 120220,
+      "last_trace": 121179,
+      "decim": 1,
+      "dt": 0.006,
+      "t_start_s": 0.0,
+      "nt": 2000,
+      "nx": 960,
+      "dx_m": 12.5,
+      "gain": "tpow",
+      "flo": 5.6000000000000005,
+      "fhi": 66.66666666666667,
+      "k": 6212.804060834099
+    },
+    "input_snr_db": 0.0,
+    "snr_db_vs_clean": {
+      "noisy": 0.0,
+      "BP": 1.6623276613868,
+      "BP+MF": 0.7709997755393981,
+      "DLDAS": 1.104979650858867,
+      "DLDAS+fk": 1.106506978483551
+    },
+    "snr_db_vs_bandlimited_clean": {
+      "noisy": -0.018698310675551714,
+      "BP": 1.6496307881997945,
+      "BP+MF": 0.7708201025009042,
+      "DLDAS": 1.1087707879621553,
+      "DLDAS+fk": 1.1103056791664334
+    },
+    "final_output": "DLDAS + f-k dip",
+    "leakage_dl": {
+      "mean_abs_local_similarity": 0.19664789547844908,
+      "p99_abs_local_similarity": 0.7275060545929893,
+      "global_correlation_signal_noise": 0.3519805344736598,
+      "energy_ratio_removed": 0.8834841278333172
+    },
+    "leakage_den": {
+      "mean_abs_local_similarity": 0.1968387566279126,
+      "p99_abs_local_similarity": 0.7241829978037971,
+      "global_correlation_signal_noise": 0.3542147620072211,
+      "energy_ratio_removed": 0.8833979918843148
+    },
+    "epochs": 100,
+    "best_epoch": 100,
+    "best_loss": 16.227947235107422,
+    "fit_seconds": 423.0237629413605
+  },
+  "bp2004_random_-5dB": {
+    "mode": "A_self_trained",
+    "case": {
+      "name": "random_-5dB",
+      "random_snr_db": -5.0
+    },
+    "section": {
+      "kind": "shot",
+      "key": 701,
+      "label": "shot701",
+      "geometry": "shot",
+      "n_traces": 960,
+      "first_trace": 120220,
+      "last_trace": 121179,
+      "decim": 1,
+      "dt": 0.006,
+      "t_start_s": 0.0,
+      "nt": 2000,
+      "nx": 960,
+      "dx_m": 12.5,
+      "gain": "tpow",
+      "flo": 5.6000000000000005,
+      "fhi": 66.66666666666667,
+      "k": 4514.859234282411
+    },
+    "input_snr_db": -4.999999999999999,
+    "snr_db_vs_clean": {
+      "noisy": -4.999999999999999,
+      "BP": -3.3309249467805047,
+      "BP+MF": -0.9438336456953158,
+      "DLDAS": 1.0783403061002947,
+      "DLDAS+fk": 1.0787889049548112
+    },
+    "snr_db_vs_bandlimited_clean": {
+      "noisy": -5.017003086022944,
+      "BP": -3.346055137732844,
+      "BP+MF": -0.9492430106536864,
+      "DLDAS": 1.0820888459262417,
+      "DLDAS+fk": 1.0825397717777652
+    },
+    "final_output": "DLDAS + f-k dip",
+    "leakage_dl": {
+      "mean_abs_local_similarity": 0.16845570832619733,
+      "p99_abs_local_similarity": 0.6226791890030494,
+      "global_correlation_signal_noise": 0.2686546766575361,
+      "energy_ratio_removed": 0.9394532957532082
+    },
+    "leakage_den": {
+      "mean_abs_local_similarity": 0.16859309549492263,
+      "p99_abs_local_similarity": 0.6228054989946991,
+      "global_correlation_signal_noise": 0.2687146028812497,
+      "energy_ratio_removed": 0.9395405731756534
+    },
+    "epochs": 100,
+    "best_epoch": 100,
+    "best_loss": 18.458322525024414,
+    "fit_seconds": 419.99314069747925
+  },
+  "bp2004_mixed_0dB_erratic": {
+    "mode": "A_self_trained",
+    "case": {
+      "name": "mixed_0dB_erratic",
+      "random_snr_db": 0.0,
+      "erratic_frac": 0.03,
+      "erratic_amp": 5.0
+    },
+    "section": {
+      "kind": "shot",
+      "key": 701,
+      "label": "shot701",
+      "geometry": "shot",
+      "n_traces": 960,
+      "first_trace": 120220,
+      "last_trace": 121179,
+      "decim": 1,
+      "dt": 0.006,
+      "t_start_s": 0.0,
+      "nt": 2000,
+      "nx": 960,
+      "dx_m": 12.5,
+      "gain": "tpow",
+      "flo": 5.6000000000000005,
+      "fhi": 66.66666666666667,
+      "k": 4754.425260049648
+    },
+    "input_snr_db": -2.450563249280105,
+    "snr_db_vs_clean": {
+      "noisy": -2.450563249280105,
+      "BP": -0.7934087149915756,
+      "BP+MF": 0.103816276382656,
+      "DLDAS": 0.6992716291921598,
+      "DLDAS+fk": 0.6991300956458586
+    },
+    "snr_db_vs_bandlimited_clean": {
+      "noisy": -2.468266067058535,
+      "BP": -0.8077399646477068,
+      "BP+MF": 0.10097552744218143,
+      "DLDAS": 0.7017379575634282,
+      "DLDAS+fk": 0.7015960022714223
+    },
+    "final_output": "DLDAS + f-k dip",
+    "leakage_dl": {
+      "mean_abs_local_similarity": 0.1684759191148197,
+      "p99_abs_local_similarity": 0.6824804842448572,
+      "global_correlation_signal_noise": 0.3124182271258611,
+      "energy_ratio_removed": 0.9430967434994071
+    },
+    "leakage_den": {
+      "mean_abs_local_similarity": 0.1688699662014153,
+      "p99_abs_local_similarity": 0.6826618563035786,
+      "global_correlation_signal_noise": 0.3121647398070461,
+      "energy_ratio_removed": 0.9431350429913391
+    },
+    "epochs": 100,
+    "best_epoch": 100,
+    "best_loss": 13.614115715026855,
+    "fit_seconds": 428.8703384399414
+  }
+}

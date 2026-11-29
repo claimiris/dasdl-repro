@@ -4,7 +4,7 @@ be applied to every dataset in the paper.
 
     BP   = bandpass(dn, dt, flo, fhi, 6, 6, 0, 0)
     BPMF = mf(BP, 5, 1, 1)
-    CWT  = |cwt_2d(BPMF, arange(1, 10.5, 0.5), 'mexh')[..., -1]|     (finest = 19th scale)
+    CWT  = |cwt_2d(BPMF, arange(1, 10.5, 0.5), 'mexh')[..., -1]|     (19th = largest/coarsest scale, a = 10)
     outB = Train(CWT, BP, epochs=100, batch=128, 48, 48, 8, 8, D1=1024)
     d2   = outB - fkdip(outB, 0.02)
 """

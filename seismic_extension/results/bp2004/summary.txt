@@ -1,0 +1,3 @@
+bp2004_random_0dB                        in   0.00 dB | BP   1.66 | BP+MF   0.77 | DLDAS   1.10 | DLDAS+fk   1.11 | LS 0.197 | ep 100 (best 100)
+bp2004_random_-5dB                       in  -5.00 dB | BP  -3.33 | BP+MF  -0.94 | DLDAS   1.08 | DLDAS+fk   1.08 | LS 0.168 | ep 100 (best 100)
+bp2004_mixed_0dB_erratic                 in  -2.45 dB | BP  -0.79 | BP+MF   0.10 | DLDAS   0.70 | DLDAS+fk   0.70 | LS 0.168 | ep 100 (best 100)

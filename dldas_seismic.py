@@ -130,6 +130,33 @@ def is_segy(p):
     return p.lower().endswith(SEGY_EXT)
 
 
+def is_gz_segy(p):
+    """A single gzipped SEG-Y (e.g. the BP 2004 benchmark parts, shots0001_0200.segy.gz), not a .tar.gz."""
+    return p.lower().endswith(tuple(e + '.gz' for e in SEGY_EXT))
+
+
+def gunzip_file(src, dest_dir):
+    """Stream-decompress a .segy.gz into dest_dir (written as .part, then renamed).  A finished output is reused:
+    its size is checked against the gzip trailer (ISIZE = uncompressed size mod 2**32)."""
+    import gzip
+    import struct
+    os.makedirs(dest_dir, exist_ok=True)
+    out = os.path.join(dest_dir, os.path.basename(src)[:-3])
+    with open(src, 'rb') as f:
+        f.seek(-4, os.SEEK_END)
+        isize = struct.unpack('<I', f.read(4))[0]
+    if os.path.exists(out) and os.path.getsize(out) % (1 << 32) == isize:
+        print('already decompressed:', out)
+        return out
+    print(f'decompressing {os.path.basename(src)} ({os.path.getsize(src) / 1e9:.2f} GB) -> {dest_dir}', flush=True)
+    t0 = time.time()
+    with gzip.open(src, 'rb') as fi, open(out + '.part', 'wb') as fo:
+        shutil.copyfileobj(fi, fo, 1 << 24)
+    os.replace(out + '.part', out)
+    print(f'  {os.path.getsize(out) / 1e9:.2f} GB in {time.time() - t0:.0f} s')
+    return out
+
+
 def find_file(names, roots, max_depth=7):
     """First hit for names[0] in any root, else names[1], ... (case-insensitive, follows Drive shortcuts)."""
     want = [n.lower() for n in names]
@@ -168,12 +195,27 @@ def download(url, dest_dir):
         return out
     import requests
     out = os.path.join(dest_dir, url.split('?')[0].rstrip('/').split('/')[-1])
-    with requests.get(url, stream=True, timeout=60) as r:
+    if os.path.exists(out):
+        return out
+    part = out + '.part'
+    done = os.path.getsize(part) if os.path.exists(part) else 0      # resume an interrupted download
+    hdr = {'Range': f'bytes={done}-'} if done else {}
+    with requests.get(url, stream=True, timeout=60, headers=hdr) as r:
         r.raise_for_status()
-        with open(out + '.part', 'wb') as f:
+        if done and r.status_code != 206:
+            done = 0                                                  # server ignored Range: start again
+        total = done + int(r.headers.get('Content-Length', 0))
+        t0, last = time.time(), 0.0
+        with open(part, 'ab' if done else 'wb') as f:
             for c in r.iter_content(1 << 22):
                 f.write(c)
-    os.replace(out + '.part', out)
+                done += len(c)
+                if time.time() - last > 30:
+                    last = time.time()
+                    print(f'  {done / 1e9:.2f} / {total / 1e9:.2f} GB  ({done / 1e6 / max(1e-3, last - t0):.0f} MB/s)', flush=True)
+    if total and os.path.getsize(part) != total:
+        raise IOError(f'{out}: got {os.path.getsize(part)} of {total} bytes; run again to resume')
+    os.replace(part, out)
     return out
 
 
@@ -240,6 +282,8 @@ def obtain_segy(cfg, dirs, roots=None):
             "Kaggle: Add Input -> upload the file as a Dataset (or attach the public dataset).\n"
             "Or set CFG['downloads'] = ['gdrive:<file id>'] / ['https://...'].")
     print('found', path)
+    if is_gz_segy(path):
+        path = gunzip_file(path, dirs['scratch'])
     levels = cfg.get('member_patterns', [])
     depth = 0
     extracted_all = []

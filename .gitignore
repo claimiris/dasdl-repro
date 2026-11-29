@@ -7,3 +7,4 @@ outputs/*.npy
 notebooks/models/*.h5
 *.zip
 dasdl_results*/
+data/bp2004/

@@ -8,7 +8,7 @@ built on the authors' official code, [DeepWave-KAUST/DLDAS_Denoising-pub](https:
 The upstream repository only covers one FORGE event (EQ68). This repo has two parts:
 
 1. **Reproduction** (`notebooks/`, `results/`): runs **every field example in the paper** (5 FORGE events + 2 SAFOD events), its **benchmarks** (SOMF, FCDenseNet, MRR), the **training-ratio**, **block-output**, **weight** and **timing** studies, and adds **quantitative signal-leakage metrics**, which the paper does not report.
-2. **Extension to six new datasets** (`seismic_extension/`): the unchanged network applied to one synthetic model and five field datasets the authors did not use: urban DAS (FORESEE, PubDAS), 2-D land, 2-D marine, 3-D land and 3-D marine seismic data. See [Seismic extensions](#seismic-extensions-six-new-datasets).
+2. **Extension to seven new datasets** (`seismic_extension/`): the unchanged network applied to two synthetic models (Marmousi2 stack, 2004 BP pre-stack shots) and five field datasets the authors did not use: urban DAS (FORESEE, PubDAS), 2-D land, 2-D marine, 3-D land and 3-D marine seismic data. See [Seismic extensions](#seismic-extensions-seven-new-datasets).
 
 **Run the reproduction:** open [`notebooks/Reproduce_All_Colab.ipynb`](notebooks/Reproduce_All_Colab.ipynb) in Google Colab with a T4 GPU and run all cells (about 2.5–3 h in total), or run it locally (see [Setup](#setup)).
 
@@ -18,9 +18,9 @@ The upstream repository only covers one FORGE event (EQ68). This repo has two pa
 
 | Platform | GPU | Used for |
 |---|---|---|
-| Google Colab | Tesla T4 | Reproduction (`Reproduce_All_Colab.ipynb`), FORESEE Colab notebooks, and all six extension notebooks. Reference platform for the timings in [Training and timing](#training-and-timing-paper-sec-44) |
-| Kaggle | GPU T4 ×2 (one GPU is used) | The six extension notebooks (*Save & Run All* for long runs, resumable from per-epoch checkpoints) |
-| Local / server | NVIDIA RTX 6000 | The same code, unchanged: `run_experiments.py`, `run_foresee.py` and the extension notebooks (Marmousi2, FORESEE/PubDAS, Poland, USGS, Utah FORGE, F3) |
+| Google Colab | Tesla T4 | Reproduction (`Reproduce_All_Colab.ipynb`), FORESEE Colab notebooks, and the six original extension notebooks (BP 2004 has so far run only on the RTX 6000 server). Reference platform for the timings in [Training and timing](#training-and-timing-paper-sec-44) |
+| Kaggle | GPU T4 ×2 (one GPU is used) | The six original extension notebooks (*Save & Run All* for long runs, resumable from per-epoch checkpoints) |
+| Local / server | NVIDIA RTX 6000 | The same code, unchanged: `run_experiments.py`, `run_foresee.py` and the extension notebooks (Marmousi2, BP 2004, FORESEE/PubDAS, Poland, USGS, Utah FORGE, F3). BP 2004 ran on an RTX 6000 Ada node through SLURM |
 | Paper (for reference) | RTX 2080 Ti | Timings in paper Sec. 4.4 |
 
 Some server runs of the extensions also record the GPU they used in `seismic_extension/results/<dataset>/run_status.json` (for example A100-PCIE-40GB for Marmousi2 and H100 NVL for Poland and PubDAS). Fit times therefore depend on the GPU; compare timings only with the paper's RTX 2080 Ti figures using the T4 column.
@@ -67,7 +67,7 @@ Run the scripts from `notebooks/`, because the upstream code imports `Utils.*` r
 | `requirements.txt` | Dependencies for this repository |
 | `notebooks/tests/test_fastops.py` | Equivalence tests |
 | `results/<exp>/` | Figures (`.png`) and `metrics.json` from the Colab T4 run |
-| `seismic_extension/notebooks/` | Six training notebooks, one per new dataset (Colab and Kaggle) |
+| `seismic_extension/notebooks/` | Seven training notebooks, one per new dataset (Colab, Kaggle or a GPU server) |
 | `seismic_extension/results/<dataset>/` | Figures, metrics, training logs and denoised sections for each new dataset |
 
 ## Data
@@ -198,34 +198,37 @@ The timings of the proposed method match the paper within 2–4 %. The FCDenseNe
 
 ---
 
-## Seismic extensions: six new datasets
+## Seismic extensions: seven new datasets
 
-`seismic_extension/` applies the method, **with the architecture, loss, optimiser, learning-rate schedule and early stopping unchanged**, to six open datasets that the original authors did not use. Only data handling and preprocessing parameters are adapted per dataset.
+`seismic_extension/` applies the method, **with the architecture, loss, optimiser, learning-rate schedule and early stopping unchanged**, to seven open datasets that the original authors did not use. Only data handling and preprocessing parameters are adapted per dataset.
 
 | # | Dataset | Type | Source data | Sections used |
 |---|---|---|---|---|
 | 1 | Marmousi2 | Synthetic (clean reference known) | `SYNTHETIC_time.segy` (elastic Marmousi2, processed data): 2721 traces, 6.25 m, 4 ms, 4 s, IBM float | Traces 880–1839 (1001 × 960); three noise cases added |
-| 2 | FORESEE (PubDAS) | Field DAS, urban telecom fibre | 2137 channels, 125 Hz, ten 600-s HDF5 files, 5–14 April 2019 | One active + one quiet window per day (2000 × 960, channels 100–1059) |
-| 3 | Poland vibroseis line | 2-D land, shot gathers | 251 records, 282 data + 2 aux channels, 25 m, 8–95 Hz sweep, 2 ms, 3 s | Shots 293, 356, 419 (1501 × 284) |
-| 4 | USGS a75_604 | 2-D marine, Uniboom 1975 (scanned paper record) | 3360 traces, 80 µs, 0.25 s | Traces 600–1559 and 1200–2159 (125 × 960 after ×25 decimation) |
-| 5 | Utah FORGE seismic volume | 3-D land, 5-D interpolated time stack | 170 inlines × 213 crosslines, 25 m bins, 1 ms, 4 s, IBM float | Inlines 43, 85; crosslines 107, 160 (decimated to 2 ms) |
-| 6 | Netherlands F3 | 3-D marine, post-stack | Inlines 100–700, crosslines 300–1200, 5 ms, 1.27 s | Inlines 250, 400; crossline 750 |
+| 2 | 2004 BP velocity benchmark | Synthetic pre-stack shot gathers (clean reference known) | 1348 modelled shots in 7 gzipped SEG-Y parts; 1201 receivers at 12.5 m on one side of the source (15 km to 0 offset), 50 m shot interval, 6 ms, 12 s, IBM float | Shot 701 (`shots0601_0800`, source at x = 35.05 km), channels 121–1080 (offsets about 13.5–1.5 km), full 12 s (2000 × 960); three noise cases added |
+| 3 | FORESEE (PubDAS) | Field DAS, urban telecom fibre | 2137 channels, 125 Hz, ten 600-s HDF5 files, 5–14 April 2019 | One active + one quiet window per day (2000 × 960, channels 100–1059) |
+| 4 | Poland vibroseis line | 2-D land, shot gathers | 251 records, 282 data + 2 aux channels, 25 m, 8–95 Hz sweep, 2 ms, 3 s | Shots 293, 356, 419 (1501 × 284) |
+| 5 | USGS a75_604 | 2-D marine, Uniboom 1975 (scanned paper record) | 3360 traces, 80 µs, 0.25 s | Traces 600–1559 and 1200–2159 (125 × 960 after ×25 decimation) |
+| 6 | Utah FORGE seismic volume | 3-D land, 5-D interpolated time stack | 170 inlines × 213 crosslines, 25 m bins, 1 ms, 4 s, IBM float | Inlines 43, 85; crosslines 107, 160 (decimated to 2 ms) |
+| 7 | Netherlands F3 | 3-D marine, post-stack | Inlines 100–700, crosslines 300–1200, 5 ms, 1.27 s | Inlines 250, 400; crossline 750 |
 
 ### Layout
 
 | Path | Content |
 |---|---|
-| `seismic_extension/notebooks/` | Six notebooks, one per dataset: Marmousi2 (synthetic), FORESEE/PubDAS (DAS), Poland (2-D land), USGS (2-D marine), Utah FORGE (3-D land), F3 (3-D marine) |
+| `seismic_extension/notebooks/` | Seven notebooks, one per dataset: Marmousi2 and BP 2004 (synthetic), FORESEE/PubDAS (DAS), Poland (2-D land), USGS (2-D marine), Utah FORGE (3-D land), F3 (3-D marine) |
+| `seismic_extension/report_figures/` | All 21 figures used in the report, as included there: synthetic tests (Marmousi2 `marm_*`, BP 2004 `bp_*`, SNR bars of both `synth_snr.png`), FORESEE/PubDAS (`pubdas_*`, `foresee_*`), field sections (`poland_*`, `usgs_*`, `forge_*`, `f3_*`), and summaries (`loss_curves.png`, `field_metrics.png`) |
+| `seismic_extension/download_bp2004.py` | Downloads the BP 2004 shots and velocity model from the SEG open-data bucket (public, no login; parallel resumable ranged requests, gzip CRC check, header preview) |
 | `seismic_extension/results/<dataset>/` | One folder per dataset: figures (`.png`), `metrics.json`, `summary.txt`, SEG-Y header inspection, training logs (`epochs.csv`, `train_state.json`), selected input sections and denoised outputs (`.npz` / `.sgy`) |
 
 Each SEG-Y notebook is self-contained. It clones this repository, writes the shared module `dldas_seismic.py` (in its `%%writefile` cell) and imports the unchanged model and preprocessing code from `notebooks/Utils` and `notebooks/repro`. The module adds:
 
 * a dependency-free SEG-Y reader (IBM/IEEE/integer formats, big/little endian), checked against `segyio` (maximum difference 0);
-* data acquisition on Colab (Google Drive) and Kaggle (`/kaggle/input`), extracting only the required members of (nested) archives;
+* data acquisition on Colab (Google Drive) and Kaggle (`/kaggle/input`), extracting only the required members of (nested) archives, decompressing single gzipped SEG-Y files (`.segy.gz`), and resumable HTTP downloads;
 * geometry detection (shot gathers, 2-D lines, 3-D cubes with inline/crossline byte detection) and selection of representative 2-D sections;
 * dataset-specific preprocessing: anti-aliased decimation, time window, band chosen from the spectrum (−20 dB edges, widened 20 %, f_hi ≤ 40 % of the sampling rate), dead-trace zeroing, and an invertible AGC for land shot gathers;
 * training with a **checkpoint after every epoch** plus a full resume state (weights, Adam moments, early-stopping counter), so interrupted Colab/Kaggle sessions continue at the last finished epoch;
-* evaluation: SNR against the clean section for Marmousi2, and the leakage metrics above for field data. Every run stores both the network output (`DLDAS`) and the paper's final output after the f-k dip filter (`DLDAS+f-k`).
+* evaluation: SNR against the clean section for Marmousi2 and BP 2004, and the leakage metrics above for field data. Every run stores both the network output (`DLDAS`) and the paper's final output after the f-k dip filter (`DLDAS+f-k`).
 
 Two training modes are used. **Mode A** trains one model per section, as in the paper. **Mode B** applies a model without retraining: for FORESEE, a single model pooled over the eight training days (5–12 April) is applied to the two unseen test days (13–14 April); for the seismic surveys, the model of the first section is applied to the other sections.
 
@@ -234,6 +237,7 @@ Two training modes are used. **Mode A** trains one model per section, as in the 
 * **Colab:** select a T4 GPU and run all cells (first cell mounts Google Drive). The data files must be in *My Drive*; the notebook searches for them by name. Outputs are written to `MyDrive/dldas_seismic/<dataset>/`.
 * **Kaggle:** select GPU T4 ×2 (one GPU is used) and turn *Internet* on (needed for `git clone`). Add the data as an input dataset and use *Save & Run All* for long runs. To resume, attach the previous version's output as an input.
 * **RTX 6000 / local GPU:** run the same notebook in Jupyter, or set up the environment as in [Setup](#setup). The notebooks use Drive or `/kaggle/input` only when those exist, otherwise point `CFG['search_roots']` at the folder holding the data.
+* **SLURM GPU server:** `seismic_extension/slurm/bp2004.sbatch` runs a notebook as a batch job through `seismic_extension/slurm/run_nb.py`, which executes the cells in one IPython shell and prints output live. On Python 3.13 use `tensorflow[and-cuda]==2.21.0` with `tf-keras~=2.21.0`, and add the pip `nvidia/*/lib` folders to `LD_LIBRARY_PATH`; otherwise TensorFlow does not find the GPU. Set `BP2004_DIR` (data folder) and `DLDAS_ROOT` (output folder) for the BP 2004 notebook.
 * Rerunning all cells after a disconnect reuses the cached sections, skips finished runs and resumes unfinished ones.
 * Per-dataset settings (sections, band, gain, f-k use, epochs, checkpoint budget) are in the configuration cell of each notebook.
 
@@ -251,6 +255,18 @@ Two training modes are used. **Mode A** trains one model per section, as in the 
 
 The network output saturates at about 2.0–2.5 dB: a 7 dB gain at −5 dB input and a clear advantage with erratic noise, but no gain over band-pass filtering at 0 dB. On this stacked section the paper's f-k dip filter costs 1.3–1.5 dB, because flat reflectors lie inside its cone around k = 0.
 
+**2004 BP velocity benchmark: SNR (dB) against the clean shot gather** (shot 701, 2000 × 960, band 5.6–66.7 Hz, invertible t¹ gain; RTX 6000 Ada, SLURM job 10547; results in `seismic_extension/results/bp2004/`)
+
+| | Random 0 dB | Random −5 dB | Random 0 dB + erratic |
+|---|---|---|---|
+| Noisy input | 0.00 | −5.00 | −2.45 |
+| BP | **1.66** | −3.33 | −0.79 |
+| BP + MF | 0.77 | −0.94 | 0.10 |
+| DLDAS | 1.10 | **1.08** | **0.70** |
+| DLDAS + f-k | 1.11 | 1.08 | 0.70 |
+
+The pattern matches Marmousi2 at a lower level. DLDAS gains 6.1 dB at −5 dB input and 3.2 dB with erratic noise, and is the best method in both cases. At 0 dB, band-pass filtering alone (1.66 dB) beats it. The output SNR stays near 1 dB whatever the input, about 1.4 dB below Marmousi2, so the remaining error is signal loss, not residual noise. The figures show this directly: the removed-noise panels contain the main reflections and diffractions (energy removed 0.88–0.94, mean |LS| 0.17–0.20), the output keeps the strongest events at reduced amplitude (trace 480: peaks about one fifth of the clean ones), and in f-k it keeps only the 15–40 Hz core of the dominant dip while the weaker events of opposite dip are removed. Most of the deficit is lost amplitude, not wrong waveforms: a single least-squares factor fitted to the clean gather (3.2–4.5; a diagnostic that needs the clean data, not a processing step) raises the DLDAS SNR to 2.0–2.4 dB, the Marmousi2 level, where the same factor is only 1.2–1.3. On trace 360 of the −5 dB case the DLDAS waveform correlates with the clean trace at 0.73, against 0.32 for BP+MF. On shot gathers the f-k dip filter changes the result by at most 0.01 dB. All three runs reached the 100-epoch limit with the loss still decreasing (as for Marmousi2), at about 4 s per epoch (221 batches, 7 min per run).
+
 **FORESEE: held-out test days, self-trained (A) vs. pooled eight-day model (B)**
 
 | Window | mean \|LS\| A | mean \|LS\| B | corr A | corr B | energy removed A | energy removed B |
@@ -262,29 +278,32 @@ The network output saturates at about 2.0–2.5 dB: a 7 dB gain at −5 dB input
 
 All runs trained 100 epochs. Mode A took 307–348 s per window and Mode B took 2123 s once, followed by prediction only. These times are from the server run (H100 NVL, XLA-compiled graph, see `seismic_extension/results/pubdas/run_status.json`); the Colab notebooks quote about 7–8 min per window on a T4. The pooled model leaks 7–16 % less on the unseen days.
 
-**Overview of all six datasets (self-trained runs, Mode A)**
+**Overview of all seven datasets (self-trained runs, Mode A)**
 
 | Dataset | Runs | Plateau runs | Energy removed | Main finding |
 |---|---|---|---|---|
 | Marmousi2 | 3 | 0 | 0.77–0.90 | SNR 2.0–2.5 dB in all cases; +7 dB at −5 dB input |
+| BP 2004 | 3 | 0 | 0.88–0.94 | SNR 0.7–1.1 dB; +6.1 dB at −5 dB input; weak events and amplitude lost; band-pass better at 0 dB |
 | FORESEE (PubDAS) | 4 | 0 | 0.59–0.70 | Pooled 8-day model leaks 7–16 % less on unseen days |
 | Poland | 3 | 1 | 0.87–1.00 | Keeps only the strongest coherent events (ground roll included) |
 | USGS a75_604 | 2 | 0 | 0.16–0.20 | Mild denoising; scan bands removed only by the f-k filter |
 | Utah FORGE | 4 | 2 | 0.84–1.00 | Least successful; only crossline 160 trained normally |
 | F3 | 3 | 0 | 0.26–0.43 | Best field result; keeps reflectors, clinoforms and faults |
 
-Three of the fifteen self-trained seismic runs (Poland shot 293, Utah FORGE inline 85 and crossline 107) ended on the same low-amplitude plateau as SAFOD: the loss stays within 1 % of its first value, early stopping ends training before epoch 30, and the output is close to zero. Simple options that keep the method unchanged are to monitor the removed energy during training and restart such runs, to require a minimum number of epochs before early stopping, or to train a pooled model over several sections, as for FORESEE.
+Three of the eighteen self-trained seismic runs (Poland shot 293, Utah FORGE inline 85 and crossline 107) ended on the same low-amplitude plateau as SAFOD: the loss stays within 1 % of its first value, early stopping ends training before epoch 30, and the output is close to zero. Simple options that keep the method unchanged are to monitor the removed energy during training and restart such runs, to require a minimum number of epochs before early stopping, or to train a pooled model over several sections, as for FORESEE.
 
 ### Notes and limitations
 
 * **Learning-rate callback.** Passing a schedule function with two arguments (`upstream_lr(epoch, A=50, lr0=1e-3)`) directly to `LearningRateScheduler` makes Keras call it as `schedule(epoch, current_lr)`, which silently changes the schedule. The extension code wraps it as `lambda epoch: upstream_lr(epoch)`; the FORESEE pooled (Mode B) run uses the corrected callback.
 * **USGS sampling.** The 80 µs record was decimated to the default 2 ms target (×25, 125 samples per trace), which removes most of the Uniboom bandwidth. Keeping the native or a 0.5 ms interval would be more representative.
 * **Seeds.** The plateau runs (SAFOD and three seismic sections) were not repeated with other random seeds; this is the first follow-up planned.
-* Only one synthetic model (Marmousi2) was processed.
+* **BP 2004 headers.** The offset field (bytes 37–40) is 0 on every trace, so automatic geometry detection would treat the file as a stack; the notebook sets `geometry='shot'`. Shots are selected by FFID (bytes 9–12).
+* **Server runs outside SLURM.** On the RTX 6000 server, training started directly from a shell was killed after a few minutes without an error message; the BP 2004 run was therefore submitted with `sbatch` (see *How to run*).
 
 ### Data sources (extensions)
 
 * Marmousi2: SEG wiki open data (Martin et al., 2006).
+* 2004 BP velocity benchmark: SEG open data, courtesy of BP; acknowledgement to BP and Frederic Billette (Billette & Brandsberg-Dahl, 2005). BP's terms of use (in the SEG-Y textual header) require this acknowledgement and that the original documentation accompany any shared copy.
 * FORESEE: PubDAS repository (Spica et al., 2023; Zhu et al., 2021).
 * Poland 2-D vibroseis line: SEG wiki open data.
 * USGS a75_604: U.S. Geological Survey Open-File Report 2009-1003 (McMullen et al., 2009).
